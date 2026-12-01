@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using SmartFinance.Models;
+using SmartFinance.Themes;
 
 namespace SmartFinance.Views;
 
@@ -47,6 +48,44 @@ public static class Icones
         Cache[caminhoRelativo] = imagem;
         return imagem;
     }
+
+    /// <summary>Ícone monocromático na cor pedida (D-18): preserva o canal alpha
+    /// do PNG original e troca o RGB de cada pixel — branco no tema escuro,
+    /// preto no claro, para os ícones da barra lateral ficarem legíveis nos
+    /// dois planos de fundo (eram roxos, ruins de enxergar).</summary>
+    public static ImageSource CarregarTintido(string caminhoRelativo, Color cor)
+    {
+        string chave = $"{caminhoRelativo}|{cor.ToString()}";
+        if (Cache.TryGetValue(chave, out var emCache))
+        {
+            return emCache;
+        }
+
+        var original = (BitmapSource)Carregar(caminhoRelativo); // Carregar sempre devolve BitmapImage congelada
+        var convertido = new FormatConvertedBitmap(original, PixelFormats.Bgra32, null, 0);
+
+        int largura = convertido.PixelWidth;
+        int altura = convertido.PixelHeight;
+        int stride = largura * 4;
+        var pixels = new byte[stride * altura];
+        convertido.CopyPixels(pixels, stride, 0);
+
+        for (int i = 0; i < pixels.Length; i += 4)
+        {
+            pixels[i] = cor.B;     // B
+            pixels[i + 1] = cor.G; // G
+            pixels[i + 2] = cor.R; // R (alpha fica em i+3, intocado)
+        }
+
+        var tintido = BitmapSource.Create(largura, altura, convertido.DpiX, convertido.DpiY,
+            PixelFormats.Bgra32, null, pixels, stride);
+        tintido.Freeze();
+        Cache[chave] = tintido;
+        return tintido;
+    }
+
+    /// <summary>Cor dos ícones da barra lateral conforme o tema ativo (D-18).</summary>
+    public static Color CorIconeNav() => TemaManager.TemaEscuroAtivo ? Colors.White : Colors.Black;
 
     public static Brush BrushDeRecurso(string chave) =>
         (Brush)Application.Current.TryFindResource(chave)!;

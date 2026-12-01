@@ -67,7 +67,8 @@ public sealed class LinhaCompra
     {
         Compra = compra;
         Nome = compra.Nome;
-        Detalhe = $"{compra.Parcelas}x de {Formatacao.Moeda(compra.ValorParcelaCentavos)} · pagas {compra.ParcelasPagas}/{compra.Parcelas} · total {Formatacao.Moeda(compra.ValorTotalCentavos)} · vence em {Formatacao.Data(compra.Vencimento)}";
+        string entrada = compra.ValorEntradaCentavos > 0 ? $" · entrada {Formatacao.Moeda(compra.ValorEntradaCentavos)}" : "";
+        Detalhe = $"{compra.Parcelas}x de {Formatacao.Moeda(compra.ValorParcelaCentavos)}{entrada} · pagas {compra.ParcelasPagas}/{compra.Parcelas} · total {Formatacao.Moeda(compra.ValorTotalCentavos)} · vence em {Formatacao.Data(compra.Vencimento)}";
 
         var status = compra.CalcularStatusVencimento(hoje);
         CorAviso = Icones.BrushDeRecurso(status switch
@@ -104,4 +105,52 @@ public sealed class LinhaEmprestimo
     public string Nome { get; }
     public string DataTexto { get; }
     public string Valor { get; }
+}
+
+/// <summary>Linha da sessão "A pagar" (compromissos recorrentes com pessoas).</summary>
+public sealed class LinhaPagamentoPessoal
+{
+    public LinhaPagamentoPessoal(Models.PagamentoPessoal pagamento, DateOnly hoje)
+    {
+        Pagamento = pagamento;
+        Nome = pagamento.Nome;
+        var status = pagamento.CalcularStatusVencimento(hoje);
+        CorAviso = Icones.BrushDeRecurso(status switch
+        {
+            Models.StatusVencimento.Vermelho => "BrushSaida",
+            Models.StatusVencimento.Laranja => "BrushAviso",
+            _ => "BrushEntrada"
+        });
+        Aviso = pagamento.AvisoVencimento(hoje);
+        AvisoVisivel = string.IsNullOrEmpty(Aviso) ? Visibility.Collapsed : Visibility.Visible;
+        Detalhe = "Vence em " + Formatacao.Data(pagamento.ProximoVencimento)
+            + (string.IsNullOrWhiteSpace(pagamento.Comentario) ? "" : " · " + pagamento.Comentario)
+            + (pagamento.Ativo ? "" : " · pausado");
+        Valor = Formatacao.Moeda(pagamento.ValorCentavos);
+    }
+
+    public Models.PagamentoPessoal Pagamento { get; }
+    public string Nome { get; }
+    public string Detalhe { get; }
+    public string Valor { get; }
+    public string Aviso { get; }
+    public Visibility AvisoVisivel { get; }
+    public Brush CorAviso { get; }
+}
+
+/// <summary>Item do banner "Próximos pagamentos" do dashboard (cartão + A pagar).</summary>
+public sealed class LinhaVencimento
+{
+    public LinhaVencimento(string titulo, string aviso, string valor, Brush cor)
+    {
+        Titulo = titulo;
+        Aviso = aviso;
+        Valor = valor;
+        Cor = cor;
+    }
+
+    public string Titulo { get; }
+    public string Aviso { get; }
+    public string Valor { get; }
+    public Brush Cor { get; }
 }

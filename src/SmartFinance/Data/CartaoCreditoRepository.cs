@@ -6,13 +6,13 @@ namespace SmartFinance.Data;
 public sealed class CartaoCreditoRepository(Database db) : RepositoryBase(db)
 {
     private const string Colunas =
-        "id, nome, valor_total_centavos, parcelas, vencimento, parcelas_pagas, carteira_id, transacao_id";
+        "id, nome, valor_total_centavos, valor_entrada_centavos, parcelas, vencimento, parcelas_pagas, carteira_id, transacao_id";
 
     public void Inserir(CompraCartaoCredito compra)
     {
         using var comando = Comando("""
-            INSERT INTO compra_cartao_credito (id, nome, valor_total_centavos, parcelas, vencimento, parcelas_pagas, carteira_id, transacao_id)
-            VALUES ($id, $nome, $valorTotal, $parcelas, $vencimento, $pagas, $carteiraId, $transacaoId)
+            INSERT INTO compra_cartao_credito (id, nome, valor_total_centavos, valor_entrada_centavos, parcelas, vencimento, parcelas_pagas, carteira_id, transacao_id)
+            VALUES ($id, $nome, $valorTotal, $valorEntrada, $parcelas, $vencimento, $pagas, $carteiraId, $transacaoId)
             """);
         PreencherParametros(comando, compra);
         comando.ExecuteNonQuery();
@@ -22,8 +22,9 @@ public sealed class CartaoCreditoRepository(Database db) : RepositoryBase(db)
     {
         using var comando = Comando("""
             UPDATE compra_cartao_credito
-            SET nome = $nome, valor_total_centavos = $valorTotal, parcelas = $parcelas,
-                vencimento = $vencimento, parcelas_pagas = $pagas, carteira_id = $carteiraId, transacao_id = $transacaoId
+            SET nome = $nome, valor_total_centavos = $valorTotal, valor_entrada_centavos = $valorEntrada,
+                parcelas = $parcelas, vencimento = $vencimento, parcelas_pagas = $pagas,
+                carteira_id = $carteiraId, transacao_id = $transacaoId
             WHERE id = $id
             """);
         PreencherParametros(comando, compra);
@@ -63,6 +64,7 @@ public void Deletar(Guid id)
         comando.Parameters.AddWithValue("$id", compra.Id.ToString());
         comando.Parameters.AddWithValue("$nome", compra.Nome);
         comando.Parameters.AddWithValue("$valorTotal", compra.ValorTotalCentavos);
+        comando.Parameters.AddWithValue("$valorEntrada", compra.ValorEntradaCentavos);
         comando.Parameters.AddWithValue("$parcelas", compra.Parcelas);
         comando.Parameters.AddWithValue("$vencimento", compra.Vencimento);
         comando.Parameters.AddWithValue("$pagas", compra.ParcelasPagas);
@@ -73,13 +75,14 @@ public void Deletar(Guid id)
     private static CompraCartaoCredito Ler(SqliteDataReader reader)
     {
         return new CompraCartaoCredito(
-            reader.GetGuid(0),
-            reader.GetString(1),
-            reader.GetInt64(2),
-            reader.GetInt32(3),
-            reader.GetFieldValue<DateOnly>(4),
-            reader.GetInt32(5),
-            reader.IsDBNull(6) ? Database.CarteiraBancoId : reader.GetGuid(6),
-            reader.IsDBNull(7) ? null : reader.GetGuid(7));
+            reader.GetGuid(0),          // id
+            reader.GetString(1),        // nome
+            reader.GetInt64(2),         // valor_total_centavos
+            reader.GetInt32(4),         // parcelas
+            reader.GetFieldValue<DateOnly>(5),  // vencimento
+            reader.GetInt32(6),         // parcelas_pagas
+            reader.IsDBNull(7) ? Database.CarteiraBancoId : reader.GetGuid(7),  // carteira_id
+            reader.IsDBNull(8) ? null : reader.GetGuid(8),  // transacao_id
+            reader.GetInt64(3));        // valor_entrada_centavos
     }
 }

@@ -11,7 +11,9 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        AtualizarIconesNav();
         AtualizarIndicadorTema();
+        TemaManager.TemaAlterado += AtualizarIconesNav;
         TemaManager.TemaAlterado += AtualizarIndicadorTema;
 
         // SF-018: a janela principal também recebe a barra de título escura,
@@ -22,6 +24,25 @@ public partial class MainWindow : Window
         Loaded += (_, _) => VerificarAtualizacaoSeNecessario();
 
         AreaConteudo.Content = new DashboardView();
+    }
+
+    /// <summary>D-18: ícones da barra lateral monocromáticos por tema — brancos
+    /// no escuro, pretos no claro (os PNGs originais roxos ficavam difíceis de
+    /// enxergar nos dois planos de fundo).</summary>
+    private void AtualizarIconesNav()
+    {
+        if (IconeNavInicio is null)
+        {
+            return; // parsing do XAML ainda em andamento
+        }
+
+        System.Windows.Media.Color cor = Views.Icones.CorIconeNav();
+        IconeNavInicio.Source = Views.Icones.CarregarTintido("inicio.png", cor);
+        IconeNavTransacoes.Source = Views.Icones.CarregarTintido("transacao.png", cor);
+        IconeNavMetas.Source = Views.Icones.CarregarTintido("meta.png", cor);
+        IconeNavCartoes.Source = Views.Icones.CarregarTintido("credito.png", cor);
+        IconeNavAPagar.Source = Views.Icones.CarregarTintido("categoria/saida.png", cor);
+        IconeNavEmprestimos.Source = Views.Icones.CarregarTintido("emprestimo.png", cor);
     }
 
     /// <summary>F5/F6: checagem diária de nova versão; se houver instalador
@@ -142,6 +163,7 @@ public partial class MainWindow : Window
             _ when sender == NavTransacoes => new TransacoesView(),
             _ when sender == NavMetas => new MetasView(),
             _ when sender == NavCartoes => new CartoesView(),
+            _ when sender == NavAPagar => new APagarView(),
             _ when sender == NavEmprestimos => new EmprestimosView(),
             _ => new DashboardView()
         };
@@ -166,7 +188,10 @@ public partial class MainWindow : Window
     {
         if (IconeTema is not null)
         {
-            IconeTema.Source = Icones.Carregar(TemaManager.TemaEscuroAtivo ? "tema/claro.png" : "tema/escuro.png");
+            // D-18: mesma cor dos ícones de navegação (branco/preto por tema)
+            IconeTema.Source = Icones.CarregarTintido(
+                TemaManager.TemaEscuroAtivo ? "tema/claro.png" : "tema/escuro.png",
+                Icones.CorIconeNav());
             TextoTema.Text = TemaManager.RotuloBotaoTema();
         }
     }

@@ -41,7 +41,47 @@ public partial class DashboardView : UserControl, IViewAtualizavel
         ListaMetas.ItemsSource = _servicos.Metas.ListarTodasMetas()
             .Select(m => new LinhaMeta(m))
             .ToList();
+
+        AtualizarVencimentos(hoje);
     }
+
+    /// <summary>Banner "Próximos pagamentos" (Fase C/D-19): compras do cartão e
+    /// compromissos "A pagar" vencendo em até 7 dias (vencidos incluídos),
+    /// ordenados pelo mais urgente. Some quando não há nada.</summary>
+    private void AtualizarVencimentos(DateOnly hoje)
+    {
+        var itens = new List<LinhaVencimento>();
+
+        foreach (var compra in _servicos.Cartao.ListarTodas()
+                     .Where(c => c.ParcelasRestantes > 0 && c.DiasAteVencimento(hoje) <= 7)
+                     .OrderBy(c => c.Vencimento))
+        {
+            itens.Add(new LinhaVencimento(
+                $"Cartão · {compra.Nome}",
+                compra.AvisoVencimento(hoje),
+                Formatacao.Moeda(compra.ValorParcelaAtualCentavos),
+                CorDeStatus(compra.CalcularStatusVencimento(hoje))));
+        }
+
+        foreach (var pagamento in _servicos.PagamentosPessoais.VencendoEmAte(7, hoje))
+        {
+            itens.Add(new LinhaVencimento(
+                $"A pagar · {pagamento.Nome}",
+                pagamento.AvisoVencimento(hoje),
+                Formatacao.Moeda(pagamento.ValorCentavos),
+                CorDeStatus(pagamento.CalcularStatusVencimento(hoje))));
+        }
+
+        ListaVencimentos.ItemsSource = itens;
+        CardVencimentos.Visibility = itens.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private static System.Windows.Media.Brush CorDeStatus(Models.StatusVencimento status) => Icones.BrushDeRecurso(status switch
+    {
+        Models.StatusVencimento.Vermelho => "BrushSaida",
+        Models.StatusVencimento.Laranja => "BrushAviso",
+        _ => "BrushEntrada"
+    });
 
     private void NovaTransacao(object sender, RoutedEventArgs e) => AbrirDialogTransacao(null);
 

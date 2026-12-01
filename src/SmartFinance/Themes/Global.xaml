@@ -255,8 +255,10 @@
                             <Setter TargetName="fundo" Property="Background" Value="{DynamicResource BrushHover}" />
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="fundo" Property="Background" Value="{DynamicResource BrushAccent}" />
-                            <Setter Property="Foreground" Value="{DynamicResource BrushAccentForeground}" />
+                            <!-- D-18: cor do selecionado é por paleta (claro = fundo
+                                 suave + texto accent; escuro = accent sólido + branco) -->
+                            <Setter TargetName="fundo" Property="Background" Value="{DynamicResource BrushNavSelecionado}" />
+                            <Setter Property="Foreground" Value="{DynamicResource BrushNavSelecionadoTexto}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

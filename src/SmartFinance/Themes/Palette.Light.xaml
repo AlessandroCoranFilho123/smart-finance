@@ -28,6 +28,12 @@
     <SolidColorBrush x:Key="BrushHover" Color="#EEF2FA" />
     <SolidColorBrush x:Key="BrushTrack" Color="#E9EDF5" />
 
+    <!-- Navegação da barra lateral (D-18): no claro o item selecionado usa o
+         fundo suave + texto accent (mesmo padrão dos itens selecionados de
+         listas/combos) — o azul sólido saturava a sidebar branca. -->
+    <SolidColorBrush x:Key="BrushNavSelecionado" Color="#E6EBFF" />
+    <SolidColorBrush x:Key="BrushNavSelecionadoTexto" Color="#3D5BE0" />
+
     <!-- Opacidade da sombra dos cartões -->
     <sys:Double x:Key="ShadowOpacity">0.08</sys:Double>
 </ResourceDictionary>

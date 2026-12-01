@@ -30,5 +30,10 @@
     <SolidColorBrush x:Key="BrushHover" Color="#1E2637" />
     <SolidColorBrush x:Key="BrushTrack" Color="#1C2333" />
 
+    <!-- Navegação da barra lateral (D-18): no escuro o item selecionado mantém
+         o accent sólido com texto branco (bom contraste sobre a sidebar). -->
+    <SolidColorBrush x:Key="BrushNavSelecionado" Color="#4062F2" />
+    <SolidColorBrush x:Key="BrushNavSelecionadoTexto" Color="#FFFFFF" />
+
     <sys:Double x:Key="ShadowOpacity">0.35</sys:Double>
 </ResourceDictionary>

@@ -61,3 +61,48 @@ Itens **encerrados** na rodada 3: verificação visual (capturas + análise), ce
 | F6 atualização automática | **IMPLEMENTADO** — além da checagem diária, o aplicativo agora **se atualiza sozinho**: baixa o instalador da release, confere o SHA-256 publicado, fecha e reinstala silenciosamente (o instalador reabre o app ao terminar). Testado de ponta a ponta localmente (instalação silenciosa, upgrade sobre instalação existente e reabertura automática) |
 | Campos de data na tela de transações (dúvida do usuário) | **VERIFICADO — não faltava nada**: os campos De/Até existem, aceitam digitação e filtram de fato; a verificação virou teste permanente (`DataTransacoesTests`: 3 → 2 → 0 → 3 linhas conforme o intervalo) |
 | F4 (restante) | Windows 11 / suspensão / leitor de tela físico: mantido (não simulável nesta máquina — decisão do usuário: "quem sabe um dia") |
+
+## Rodada 8 (12/2026) — Fase A: cartão com entrada × parcelas e amortização
+
+Auditoria de uso real do usuário (`Smart Finance.md`): o caso Nubank (acordo de
+R$ 1.386,56, entrada R$ 75,33 paga à vista, 16× de R$ 86,65) deixava o saldo
+disponível negativo ao ser cadastrado, e o cartão não modelava entrada nem
+amortização (pagar a última parcela adiantada com desconto).
+
+| Item | Resultado |
+|---|---|
+| Saldo negativo ao cadastrar acordo | **CORRIGIDO (D-17)** — cadastro lança só a entrada; parcelas debitam quando pagas, com validação de saldo (D-04 integral) |
+| Entrada × parcelas | **IMPLEMENTADO** — coluna `valor_entrada_centavos` (migration compatível), campo no diálogo, parcela calculada sobre o valor financiado |
+| Amortização | **IMPLEMENTADO** — "Pagar próxima parcela" com valor informável (quitar a última adiantada com desconto); tabela `cartao_pagamento` vincula cada pagamento à sua transação |
+| Resíduo de arredondamento no "Total em aberto" | **CORRIGIDO** — a última parcela absorve o resíduo (`ValorUltimaParcelaCentavos`); soma fecha exato com o financiamento em qualquer ponto do contrato |
+| Registros legados (D-10) | **PRESERVADOS** — edição reajusta a movimentação do total (D-13), exclusão estorna com proteção de meta (SF-006), sem movimento por parcela; "Pagar próxima parcela" bloqueado com orientação |
+| Testes | +16 (`CartaoAcordoTests`); F1/F2 reescritos para o modelo novo com guardas de legado via inserção direta — 245 unitários verdes |
+
+## Rodada 9 (12/2026) — Fase B: design da barra lateral (D-18)
+
+Auditoria de uso do usuário: select da navegação ruim no modo claro, ícones
+roxos do side menu difíceis de enxergar, logo/título desalinhados e botões
+"Carteiras"/"Transferir" sem alinhamento com o card de saldos.
+
+| Item | Resultado |
+|---|---|
+| Select da navegação no claro | **AJUSTADO (D-18)** — fundo suave `#E6EBFF` + texto accent (padrão dos itens selecionados do app); no escuro mantém accent sólido + branco. Chaves `BrushNavSelecionado[Texto]` por paleta, contraste ≥ 4,5:1 travado no `ContrasteTests` |
+| Ícones do side menu (roxos) | **CORRIGIDO** — recoloração em runtime preservando alpha (`Icones.CarregarTintido`): brancos no escuro, pretos no claro; reaplicados a cada troca de tema |
+| Logo e título "Smart Finance" centralizados no card da sidebar | **FEITO** (subtítulo centralizado junto, por coesão do bloco) |
+| "Carteiras"/"Transferir" alinhados ao card de saldos | **FEITO** — largura dos botões = largura exata do card (Binding ao `ActualWidth`) |
+| Revisão completa das cores do modo claro | **PENDENTE DO USUÁRIO** — aguardando o anexo de referência ("anti ai slop design"); o restante da paleta clara não foi alterado nesta rodada para não conflitar com a referência |
+
+## Rodada 10 (12/2026) — Fase C: "A pagar" + lembretes de pagamento (D-19)
+
+Pedido do usuário: anotar quem precisa pagar fora de banco/cartão (ex.: dividir
+streaming com amigos, pix mensal) e notificação na tela próximo aos dias de
+pagamento, valendo para cartão e para esses compromissos.
+
+| Item | Resultado |
+|---|---|
+| Anotar quem pagar (fora de cartão) | **IMPLEMENTADO (D-19)** — nova sessão "A pagar": `PagamentoPessoal` (nome, valor mensal, próximo vencimento, ativo, comentário), CRUD com diálogo próprio; rastreio pela próxima ocorrência |
+| Marcar como pago | **IMPLEMENTADO** — gera saída "A pagar: {nome}" (`Categoria.Outros`) validando saldo (D-04) e avança o vencimento em um mês; checkbox permite marcar pago sem lançar (quem já registrou manualmente) |
+| Notificação na tela dos dias de pagamento | **IMPLEMENTADO** — banner "Próximos pagamentos" no dashboard: compras do cartão + compromissos "A pagar" vencendo em ≤ 7 dias (vencidos incluídos), cores por urgência, some quando vazio |
+| Exclusão | **DECISÃO** — excluir o compromisso NÃO estorna transações dos meses pagos (dinheiro que de fato saiu; diferente do estorno D-10) |
+| Conta ativa/pausada | **IMPLEMENTADO** — compromisso inativo sai dos lembretes e do "Total mensal", sem perder o histórico |
+| Testes | +12 (`PagamentoPessoalTests`) — validações, pagamento com/sem lançamento, saldo insuficiente não avança vencimento, exclusão preserva transações, lembretes incluem vencidos e excluem pausados — 264 unitários verdes |

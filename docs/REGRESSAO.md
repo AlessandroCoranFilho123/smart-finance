@@ -8,7 +8,7 @@ porque o teste correspondente foi removido, enfraquecido ou ignorado.
 Executar as suítes:
 
 ```bash
-dotnet test tests/SmartFinance.Tests        # 225 testes unitários (~35 s)
+dotnet test tests/SmartFinance.Tests        # 264 testes unitários (~35 s)
 dotnet test tests/SmartFinance.GuiTests     # 16 testes GUI (sessão interativa, ~3 min)
 ```
 
@@ -182,6 +182,34 @@ exceto `DataTransacoesTests` (ver limitação WAL abaixo).
   código 1 — tratado como sucesso (o que importa é o processo ter se criado).
 - **Pilha de segurança**: HTTPS + repositório fixo + SHA-256 publicado nas notas
   (formato parseado por `ExtrairHashSetup`) + recusa sem hash.
+
+## 11. Cartão: entrada × parcelas e validação de saldo (D-17, revisão da D-10/D-15)
+
+- **Sintoma histórico**: cadastrar um acordo parcelado com entrada (caso real:
+  Nubank, 16× de R$ 86,65 + entrada paga) lançava a saída do **valor total** no
+  cadastro e deixava a carteira **negativa** — o saldo real do usuário não cobre
+  o financiamento inteiro, e por isso ele parcelou.
+- **Causa raiz**: o modelo D-10 lançava o total no ato do cadastro (modelo de
+  comprometimento), com exceção documentada à não-negatividade (D-15).
+- **Novo modelo (D-14/D-17, registros novos)**: cadastro lança só a **entrada**;
+  o financiado fica em "Total em aberto" e sai quando cada parcela é paga
+  ("Pagar próxima parcela" — que cobre amortização com desconto da última — ou
+  edição de "Parcelas já pagas"). Todo pagamento valida saldo (D-04 integral) e
+  fica vinculado em `cartao_pagamento`. A última parcela absorve o resíduo de
+  arredondamento ("Total em aberto" fecha exato com o financiamento).
+- **Legados preservados**: registros com `transacao_id` do total (D-10) mantêm
+  edição-reajuste (D-13), estorno com proteção de meta (SF-006) e não geram
+  movimento por parcela; "Pagar próxima parcela" é bloqueado com orientação.
+- **Guardas**: `CartaoAcordoTests` (16 testes) — saída só da entrada no cadastro;
+  recusa e rollback sem saldo; pagamento de parcela valida saldo e incrementa
+  `parcelas_pagas`; amortização com desconto não cria dinheiro fantasma; ciclo
+  completo (cadastro → 2 pagamentos → exclusão) conserva o centavo; legados
+  (edição sem movimento de parcela, exclusão estorna o total, pagamento
+  bloqueado). `RecursosNovosTests.F1/F2_*` atualizados para o modelo novo; as
+  guardas de legado usam inserção direta no repositório (formato pré-3.x).
+- **Reprodução manual**: versão anterior → "Nova compra" com total 1.386,56 e
+  saldo de 500 → saldo ficava −886,56. Agora: com entrada 75,33, sai só a
+  entrada; cada parcela paga debita 81,95 (validando saldo).
 
 ---
 

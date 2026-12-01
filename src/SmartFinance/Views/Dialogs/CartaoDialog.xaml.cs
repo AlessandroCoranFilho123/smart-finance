@@ -28,6 +28,8 @@ public partial class CartaoDialog : Window
         {
             CampoVencimento.DataSelecionada = DateTime.Today.AddMonths(1);
             CampoPagas.Text = "0";
+            CampoEntrada.Text = "0";
+            PainelPagamento.Visibility = Visibility.Collapsed; // só faz sentido em compra existente
             ComboCarteira.SelectedItem = ((List<Carteira>)ComboCarteira.ItemsSource).FirstOrDefault();
             return;
         }
@@ -36,6 +38,7 @@ public partial class CartaoDialog : Window
         Title = "Detalhes da compra";
         CampoNome.Text = compra.Nome;
         CampoValor.Text = (compra.ValorTotalCentavos / 100m).ToString("N2", Formatacao.CulturaBr);
+        CampoEntrada.Text = (compra.ValorEntradaCentavos / 100m).ToString("N2", Formatacao.CulturaBr);
         CampoParcelas.Text = compra.Parcelas.ToString();
         CampoPagas.Text = compra.ParcelasPagas.ToString();
         CampoVencimento.DataSelecionada = compra.Vencimento.ToDateTime(TimeOnly.MinValue);
@@ -43,6 +46,18 @@ public partial class CartaoDialog : Window
             .FirstOrDefault(c => c.Id == (compra.CarteiraId ?? Database.CarteiraBancoId));
         BotaoSalvar.Content = "Atualizar";
         BotaoExcluir.Visibility = Visibility.Visible;
+
+        bool legado = compra.TransacaoId is not null;
+        TxtAvisoLegado.Visibility = legado ? Visibility.Visible : Visibility.Collapsed;
+        TxtNota.Visibility = legado ? Visibility.Collapsed : Visibility.Visible;
+        PainelPagamento.Visibility = !legado && compra.ParcelasRestantes > 0 ? Visibility.Visible : Visibility.Collapsed;
+        CampoEntrada.IsEnabled = !legado;
+
+        if (PainelPagamento.Visibility == Visibility.Visible)
+        {
+            // última parcela restante usa o valor exato (absorve o resíduo de arredondamento)
+            CampoValorPagamento.Text = (compra.ValorParcelaAtualCentavos / 100m).ToString("N2", Formatacao.CulturaBr);
+        }
     }
 
     private void ValidarDigitoValor(object sender, TextCompositionEventArgs e) => MascaraValor.ValidarDigitos(sender, e);
@@ -86,9 +101,34 @@ public partial class CartaoDialog : Window
                 parcelas,
                 pagas,
                 DateOnly.FromDateTime(CampoVencimento.DataSelecionada.Value),
-                carteira.Id);
+                carteira.Id,
+                ValorMonetario.ParseCentavos(string.IsNullOrWhiteSpace(CampoEntrada.Text) ? "0" : CampoEntrada.Text));
 
             DialogResult = true;
+        }
+        catch (ArgumentException ex)
+        {
+            MostrarErro(ex.Message);
+        }
+    }
+
+    /// <summary>Paga a próxima parcela com o valor informado (amortização incluída:
+    /// quitar a última adiantada com desconto é digitar o valor menor e pagar).</summary>
+    private void PagarParcela(object sender, RoutedEventArgs e)
+    {
+        MostrarErro(null);
+        if (_emEdicao is null)
+        {
+            return;
+        }
+
+        try
+        {
+            long valor = ValorMonetario.ParseCentavos(CampoValorPagamento.Text);
+            _servicos.Cartao.PagarProximaParcela(_emEdicao.Id, valor);
+
+            // recarrega o estado para refletir a parcela paga (permite amortizar em sequência)
+            Configurar(_servicos.Cartao.BuscarPorId(_emEdicao.Id));
         }
         catch (ArgumentException ex)
         {
@@ -103,7 +143,7 @@ public partial class CartaoDialog : Window
             return;
         }
 
-        var resposta = MessageBox.Show(this, "Tem certeza que deseja excluir esta compra?",
+        var resposta = MessageBox.Show(this, "Tem certeza que deseja excluir esta compra? Pagamentos registrados (entrada e parcelas) serão estornados.",
             "Excluir compra", MessageBoxButton.YesNo, MessageBoxImage.Question);
 
         if (resposta != MessageBoxResult.Yes)

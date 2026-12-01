@@ -98,8 +98,15 @@ public partial class App : Application
             transacoes,
             carteiras,
             new MetaService(metaRepo),
-            new CartaoCreditoService(db, new CartaoCreditoRepository(db), transacaoRepo, transacoes),
-            new EmprestimoService(db, new EmprestimoRepository(db), transacaoRepo, transacoes));
+            new CartaoCreditoService(
+                db,
+                new CartaoCreditoRepository(db),
+                new PagamentoCartaoRepository(db),
+                transacaoRepo,
+                transacoes,
+                carteiras),
+            new EmprestimoService(db, new EmprestimoRepository(db), transacaoRepo, transacoes),
+            new PagamentoPessoalService(db, new PagamentoPessoalRepository(db), transacaoRepo, carteiras));
 
         TemaManager.Inicializar();
 

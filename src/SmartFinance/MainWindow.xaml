@@ -28,16 +28,19 @@
                 </Grid.RowDefinitions>
 
                 <StackPanel Grid.Row="0" Margin="18,22,18,12">
-                    <Image Source="Assets/icons/logo.png" Height="52" HorizontalAlignment="Left" />
-                    <TextBlock Text="Smart Finance" FontSize="17" FontWeight="Bold" Margin="2,12,0,0" />
-                    <TextBlock Text="Finanças pessoais" Style="{StaticResource TextoSecundario}" Margin="2,2,0,0" />
+                    <!-- D-18: ícone e título centralizados no card da barra lateral -->
+                    <Image Source="Assets/icons/logo.png" Height="52" HorizontalAlignment="Center" />
+                    <TextBlock Text="Smart Finance" FontSize="17" FontWeight="Bold" Margin="0,12,0,0"
+                               HorizontalAlignment="Center" />
+                    <TextBlock Text="Finanças pessoais" Style="{StaticResource TextoSecundario}" Margin="0,2,0,0"
+                               HorizontalAlignment="Center" />
                 </StackPanel>
 
                 <StackPanel Grid.Row="1" Margin="14,8,14,0">
                     <RadioButton x:Name="NavInicio" Style="{StaticResource BotaoNav}"
                                  GroupName="navegacao" IsChecked="True" Checked="AoNavegar">
                         <StackPanel Orientation="Horizontal">
-                            <Image Source="Assets/icons/inicio.png" Width="18" Height="18" Stretch="Uniform" />
+                            <Image x:Name="IconeNavInicio" Width="18" Height="18" Stretch="Uniform" />
                             <TextBlock Text="Início" Style="{StaticResource TextoNav}" Margin="12,0,0,0" />
                         </StackPanel>
                     </RadioButton>
@@ -45,7 +48,7 @@
                     <RadioButton x:Name="NavTransacoes" Style="{StaticResource BotaoNav}"
                                  GroupName="navegacao" Checked="AoNavegar" Margin="0,4,0,0">
                         <StackPanel Orientation="Horizontal">
-                            <Image Source="Assets/icons/transacao.png" Width="18" Height="18" Stretch="Uniform" />
+                            <Image x:Name="IconeNavTransacoes" Width="18" Height="18" Stretch="Uniform" />
                             <TextBlock Text="Transações" Style="{StaticResource TextoNav}" Margin="12,0,0,0" />
                         </StackPanel>
                     </RadioButton>
@@ -53,7 +56,7 @@
                     <RadioButton x:Name="NavMetas" Style="{StaticResource BotaoNav}"
                                  GroupName="navegacao" Checked="AoNavegar" Margin="0,4,0,0">
                         <StackPanel Orientation="Horizontal">
-                            <Image Source="Assets/icons/meta.png" Width="18" Height="18" Stretch="Uniform" />
+                            <Image x:Name="IconeNavMetas" Width="18" Height="18" Stretch="Uniform" />
                             <TextBlock Text="Metas" Style="{StaticResource TextoNav}" Margin="12,0,0,0" />
                         </StackPanel>
                     </RadioButton>
@@ -61,15 +64,23 @@
                     <RadioButton x:Name="NavCartoes" Style="{StaticResource BotaoNav}"
                                  GroupName="navegacao" Checked="AoNavegar" Margin="0,4,0,0">
                         <StackPanel Orientation="Horizontal">
-                            <Image Source="Assets/icons/credito.png" Width="18" Height="18" Stretch="Uniform" />
+                            <Image x:Name="IconeNavCartoes" Width="18" Height="18" Stretch="Uniform" />
                             <TextBlock Text="Cartão" Style="{StaticResource TextoNav}" Margin="12,0,0,0" />
+                        </StackPanel>
+                    </RadioButton>
+
+                    <RadioButton x:Name="NavAPagar" Style="{StaticResource BotaoNav}"
+                                 GroupName="navegacao" Checked="AoNavegar" Margin="0,4,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Image x:Name="IconeNavAPagar" Width="18" Height="18" Stretch="Uniform" />
+                            <TextBlock Text="A pagar" Style="{StaticResource TextoNav}" Margin="12,0,0,0" />
                         </StackPanel>
                     </RadioButton>
 
                     <RadioButton x:Name="NavEmprestimos" Style="{StaticResource BotaoNav}"
                                  GroupName="navegacao" Checked="AoNavegar" Margin="0,4,0,0">
                         <StackPanel Orientation="Horizontal">
-                            <Image Source="Assets/icons/emprestimo.png" Width="18" Height="18" Stretch="Uniform" />
+                            <Image x:Name="IconeNavEmprestimos" Width="18" Height="18" Stretch="Uniform" />
                             <TextBlock Text="Empréstimos" Style="{StaticResource TextoNav}" Margin="12,0,0,0" />
                         </StackPanel>
                     </RadioButton>

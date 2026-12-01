@@ -33,7 +33,7 @@
                     </StackPanel>
 
                     <StackPanel Grid.Column="1" VerticalAlignment="Top">
-                        <Border Background="{DynamicResource BrushAccentSoft}" CornerRadius="10" Padding="14,10">
+                        <Border x:Name="CardSaldos" Background="{DynamicResource BrushAccentSoft}" CornerRadius="10" Padding="14,10">
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal">
                                     <Ellipse Width="8" Height="8" Fill="{DynamicResource BrushAccent}" VerticalAlignment="Center" />
@@ -50,14 +50,31 @@
                             </StackPanel>
                         </Border>
 
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                        <!-- D-18: os botões ocupam exatamente a largura do card de
+                             saldos — "Carteiras" começa onde o card começa e
+                             "Transferir" termina onde ele termina. -->
+                        <Grid Width="{Binding ActualWidth, ElementName=CardSaldos, Mode=OneWay}" Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
                             <Button Content="Carteiras" Style="{StaticResource BotaoSecundario}"
-                                    Padding="12,7" Click="AbrirCarteiras" />
-                            <Button Content="Transferir" Style="{StaticResource BotaoSecundario}"
-                                    Padding="12,7" Margin="8,0,0,0" Click="AbrirTransferencia" />
-                        </StackPanel>
+                                    HorizontalAlignment="Stretch" Padding="12,7" Click="AbrirCarteiras" />
+                            <Button Grid.Column="1" Content="Transferir" Style="{StaticResource BotaoSecundario}"
+                                    HorizontalAlignment="Stretch" Margin="8,0,0,0" Padding="12,7" Click="AbrirTransferencia" />
+                        </Grid>
                     </StackPanel>
                 </Grid>
+            </Border>
+
+            <!-- Próximos pagamentos (Fase C/D-19): cartão + A pagar, vencendo em ≤ 7 dias -->
+            <Border x:Name="CardVencimentos" Grid.Row="1" Style="{StaticResource Card}" Padding="18" Margin="0,16,0,0"
+                    Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="Próximos pagamentos" Style="{StaticResource TituloSecao}" />
+                    <ListBox x:Name="ListaVencimentos" Margin="0,8,0,0" MaxHeight="160"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto" IsHitTestVisible="False" Focusable="False" />
+                </StackPanel>
             </Border>
 
             <!-- Recentes + metas -->

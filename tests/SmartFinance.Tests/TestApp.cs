@@ -13,12 +13,14 @@ internal sealed class TestApp : IDisposable
     public MetaRepository MetaRepo { get; }
     public CarteiraRepository CarteiraRepo { get; }
     public CartaoCreditoRepository CartaoRepo { get; }
+    public PagamentoCartaoRepository PagamentoRepo { get; }
     public EmprestimoRepository EmprestimoRepo { get; }
     public CarteiraService Carteiras { get; }
     public TransacaoService Transacoes { get; }
     public MetaService Metas { get; }
     public CartaoCreditoService Cartao { get; }
     public EmprestimoService Emprestimos { get; }
+    public PagamentoPessoalService PagamentosPessoais { get; }
 
     public TestApp()
     {
@@ -32,13 +34,15 @@ internal sealed class TestApp : IDisposable
         MetaRepo = new MetaRepository(Db);
         CarteiraRepo = new CarteiraRepository(Db);
         CartaoRepo = new CartaoCreditoRepository(Db);
+        PagamentoRepo = new PagamentoCartaoRepository(Db);
         EmprestimoRepo = new EmprestimoRepository(Db);
 
         Carteiras = new CarteiraService(CarteiraRepo, TransacaoRepo);
         Transacoes = new TransacaoService(Db, TransacaoRepo, MetaRepo, Carteiras);
         Metas = new MetaService(MetaRepo);
-        Cartao = new CartaoCreditoService(Db, CartaoRepo, TransacaoRepo, Transacoes);
+        Cartao = new CartaoCreditoService(Db, CartaoRepo, PagamentoRepo, TransacaoRepo, Transacoes, Carteiras);
         Emprestimos = new EmprestimoService(Db, EmprestimoRepo, TransacaoRepo, Transacoes);
+        PagamentosPessoais = new PagamentoPessoalService(Db, new PagamentoPessoalRepository(Db), TransacaoRepo, Carteiras);
     }
 
     public void Dispose()

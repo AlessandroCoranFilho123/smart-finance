@@ -76,6 +76,7 @@ public class ContrasteTests
         ("BrushErro", "BrushCard", 4.5, "mensagens de erro sobre cartões"),
         ("BrushAccentForeground", "BrushAccent", 4.5, "texto sobre botões primários e navegação ativa"),
         ("BrushTextPrimary", "BrushAccentSoft", 4.5, "texto sobre destaques suaves"),
+        ("BrushNavSelecionadoTexto", "BrushNavSelecionado", 4.5, "texto do item ativo da navegação (D-18: por paleta)"),
     };
 
     // Bordas de cartões/campos são decorativas (o cartão se distingue pelo fundo e

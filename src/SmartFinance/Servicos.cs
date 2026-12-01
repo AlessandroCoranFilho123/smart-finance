@@ -10,7 +10,8 @@ public sealed class Servicos(
     CarteiraService carteiras,
     MetaService metas,
     CartaoCreditoService cartao,
-    EmprestimoService emprestimos)
+    EmprestimoService emprestimos,
+    PagamentoPessoalService pagamentosPessoais)
 {
     public Database Db { get; } = db;
     public TransacaoService Transacoes { get; } = transacoes;
@@ -18,4 +19,5 @@ public sealed class Servicos(
     public MetaService Metas { get; } = metas;
     public CartaoCreditoService Cartao { get; } = cartao;
     public EmprestimoService Emprestimos { get; } = emprestimos;
+    public PagamentoPessoalService PagamentosPessoais { get; } = pagamentosPessoais;
 }

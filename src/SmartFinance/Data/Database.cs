@@ -166,14 +166,15 @@ public sealed class Database : IDisposable
 
         Executar(conn, """
             CREATE TABLE IF NOT EXISTS compra_cartao_credito (
-                id                   TEXT PRIMARY KEY,
-                nome                 TEXT    NOT NULL,
-                valor_total_centavos INTEGER NOT NULL,
-                parcelas             INTEGER NOT NULL,
-                vencimento           TEXT    NOT NULL,
-                parcelas_pagas       INTEGER NOT NULL DEFAULT 0,
-                carteira_id          TEXT    DEFAULT '00000000-0000-0000-0000-000000000001',
-                transacao_id         TEXT
+                id                      TEXT PRIMARY KEY,
+                nome                    TEXT    NOT NULL,
+                valor_total_centavos    INTEGER NOT NULL,
+                valor_entrada_centavos  INTEGER NOT NULL DEFAULT 0,
+                parcelas                INTEGER NOT NULL,
+                vencimento              TEXT    NOT NULL,
+                parcelas_pagas          INTEGER NOT NULL DEFAULT 0,
+                carteira_id             TEXT    DEFAULT '00000000-0000-0000-0000-000000000001',
+                transacao_id            TEXT
             )
             """);
 
@@ -186,6 +187,30 @@ public sealed class Database : IDisposable
                 data_pagamento TEXT    NOT NULL,
                 carteira_id    TEXT    DEFAULT '00000000-0000-0000-0000-000000000001',
                 transacao_id   TEXT
+            )
+            """);
+
+        Executar(conn, """
+            CREATE TABLE IF NOT EXISTS cartao_pagamento (
+                id             TEXT PRIMARY KEY,
+                compra_id      TEXT    NOT NULL,
+                valor_centavos INTEGER NOT NULL,
+                data           TEXT    NOT NULL,
+                transacao_id   TEXT    NOT NULL,
+                tipo           TEXT    NOT NULL,
+                FOREIGN KEY (compra_id) REFERENCES compra_cartao_credito (id) ON DELETE CASCADE
+            )
+            """);
+
+        // Fase C (D-19): compromissos recorrentes "A pagar" (fora de banco/cartão).
+        Executar(conn, """
+            CREATE TABLE IF NOT EXISTS pagamento_pessoal (
+                id                  TEXT PRIMARY KEY,
+                nome                TEXT    NOT NULL,
+                valor_centavos      INTEGER NOT NULL,
+                proximo_vencimento  TEXT    NOT NULL,
+                ativo               INTEGER NOT NULL DEFAULT 1,
+                comentario          TEXT    NOT NULL DEFAULT ''
             )
             """);
 
@@ -208,6 +233,7 @@ public sealed class Database : IDisposable
     /// registros legados (sem movimentação, nada pago).</summary>
     private static void MigrarColunasPlanejamento(SqliteConnection conn)
     {
+        AdicionarColunaSeFaltar(conn, "compra_cartao_credito", "valor_entrada_centavos", "INTEGER NOT NULL DEFAULT 0");
         AdicionarColunaSeFaltar(conn, "compra_cartao_credito", "parcelas_pagas", "INTEGER NOT NULL DEFAULT 0");
         AdicionarColunaSeFaltar(conn, "compra_cartao_credito", "carteira_id", "TEXT DEFAULT '00000000-0000-0000-0000-000000000001'");
         AdicionarColunaSeFaltar(conn, "compra_cartao_credito", "transacao_id", "TEXT");
@@ -289,6 +315,8 @@ public sealed class Database : IDisposable
         Executar(conn, "CREATE INDEX IF NOT EXISTS idx_meta_nome ON meta (nome COLLATE NOCASE)");
         Executar(conn, "CREATE INDEX IF NOT EXISTS idx_carteira_nome ON carteira (nome COLLATE NOCASE)");
         Executar(conn, "CREATE INDEX IF NOT EXISTS idx_compra_cartao_vencimento ON compra_cartao_credito (vencimento)");
+        Executar(conn, "CREATE INDEX IF NOT EXISTS idx_cartao_pagamento_compra ON cartao_pagamento (compra_id)");
+        Executar(conn, "CREATE INDEX IF NOT EXISTS idx_pagamento_pessoal_vencimento ON pagamento_pessoal (proximo_vencimento)");
         Executar(conn, "CREATE INDEX IF NOT EXISTS idx_emprestimo_tipo_data ON emprestimo (tipo, data_pagamento)");
         Executar(conn, "CREATE INDEX IF NOT EXISTS idx_transferencia_origem ON transferencia_carteira (origem_carteira_id, data)");
         Executar(conn, "CREATE INDEX IF NOT EXISTS idx_transferencia_destino ON transferencia_carteira (destino_carteira_id, data)");
