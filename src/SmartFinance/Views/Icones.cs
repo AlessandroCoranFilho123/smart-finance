@@ -30,7 +30,7 @@ public static class Icones
             _ => tipo == TipoTransacao.Entrada ? "entrada" : "saida"
         };
 
-        return Carregar($"categoria/{arquivo}.png");
+        return CarregarTintido($"categoria/{arquivo}.png", CorIconeCategoria());
     }
 
     public static ImageSource Carregar(string caminhoRelativo)
@@ -86,6 +86,23 @@ public static class Icones
 
     /// <summary>Cor dos ícones da barra lateral conforme o tema ativo (D-18).</summary>
     public static Color CorIconeNav() => TemaManager.TemaEscuroAtivo ? Colors.White : Colors.Black;
+
+    /// <summary>Cor dos ícones de categoria/linha nos chips de lista (D-21):
+    /// acompanha o BrushAccentTexto do tema ativo — os PNGs roxos originais
+    /// destoavam da paleta grafite. Lê o recurso ao vivo (com fallback para as
+    /// cores conhecidas da paleta) para sobreviver a troca de tema e a
+    /// construção fora de um Application (testes).</summary>
+    public static Color CorIconeCategoria()
+    {
+        if (Application.Current?.TryFindResource("BrushAccentTexto") is SolidColorBrush pincel)
+        {
+            return pincel.Color;
+        }
+
+        return TemaManager.TemaEscuroAtivo
+            ? Color.FromRgb(0x8A, 0xB0, 0xFF)
+            : Color.FromRgb(0x3D, 0x5B, 0xE0);
+    }
 
     public static Brush BrushDeRecurso(string chave) =>
         (Brush)Application.Current.TryFindResource(chave)!;

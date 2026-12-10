@@ -80,8 +80,10 @@ public sealed class LinhaCompra
         Aviso = compra.AvisoVencimento(hoje);
         AvisoVisivel = string.IsNullOrEmpty(Aviso) ? Visibility.Collapsed : Visibility.Visible;
         ValorParcela = Formatacao.Moeda(compra.ValorParcelaCentavos);
+        Icone = Icones.CarregarTintido("credito.png", Icones.CorIconeCategoria());
     }
 
+    public ImageSource Icone { get; }
     public Models.CompraCartaoCredito Compra { get; }
     public string Nome { get; }
     public string Detalhe { get; }
@@ -99,8 +101,10 @@ public sealed class LinhaEmprestimo
         Nome = emprestimo.Nome;
         DataTexto = "Pagamento em " + Formatacao.Data(emprestimo.DataPagamento);
         Valor = Formatacao.Moeda(emprestimo.ValorCentavos);
+        Icone = Icones.CarregarTintido("emprestimo.png", Icones.CorIconeCategoria());
     }
 
+    public ImageSource Icone { get; }
     public Models.Emprestimo Emprestimo { get; }
     public string Nome { get; }
     public string DataTexto { get; }
@@ -127,8 +131,10 @@ public sealed class LinhaPagamentoPessoal
             + (string.IsNullOrWhiteSpace(pagamento.Comentario) ? "" : " · " + pagamento.Comentario)
             + (pagamento.Ativo ? "" : " · pausado");
         Valor = Formatacao.Moeda(pagamento.ValorCentavos);
+        Icone = Icones.CarregarTintido("categoria/saida.png", Icones.CorIconeCategoria());
     }
 
+    public ImageSource Icone { get; }
     public Models.PagamentoPessoal Pagamento { get; }
     public string Nome { get; }
     public string Detalhe { get; }
