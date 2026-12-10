@@ -14,6 +14,7 @@ public partial class TransferenciaDialog : Window
     public TransferenciaDialog()
     {
         InitializeComponent();
+        Icone.Source = Icones.CarregarDeDialogo("transacao.png");
         JanelaNativa.AoFonteInicializada(this);
 
         ComboOrigem.ItemsSource = _servicos.Carteiras.ListarCarteiras();

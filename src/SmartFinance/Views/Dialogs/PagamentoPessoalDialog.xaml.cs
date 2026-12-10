@@ -15,6 +15,7 @@ public partial class PagamentoPessoalDialog : Window
     public PagamentoPessoalDialog()
     {
         InitializeComponent();
+        Icone.Source = Icones.CarregarDeDialogo("categoria/saida.png");
         JanelaNativa.AoFonteInicializada(this);
     }
 
