@@ -135,3 +135,6 @@ Anexo do usuário: `Palette.Dark.xaml` (paleta grafite neutra, um accent #3B6FD4
 | Guardas | `ConsistenciaProjetoTests.XamlSemLiteraisDeDesign` (novo): `CornerRadius`/`FontSize` numéricos ou fonte fora do token reprovam a suíte; `CapturaTests` com as 6 cores-âncora novas; `ContrasteTests` verde sem alteração de pares |
 | Testes | 266 unitários verdes; GUI 14/15 — falha pré-existente e não relacionada (`DataTransacoesTests.SeletoresDeData_Existem_E_CalendarioAbre`, reproduzida no `main` via stash) |
 | Não feito | Sem bump de versão, sem release — a mudança vai para quem usa o app apenas quando o usuário decidir publicar (Publicar.ps1) |
+| Follow-up A | Sidebar: conteúdo dos itens de navegação centralizado como no botão de tema (`BotaoNav` → `ContentPresenter` centralizado) |
+| Follow-up C | Ícones dos diálogos (nova transação/detalhes, transferência, empréstimo, cartão, meta, pagamento pessoal): **brancos no tema escuro** via `Icones.CarregarDeDialogo` (claro inalterado, arte original). Logo do app (CarteirasDialog/janela) mantida |
+| Follow-up B | README: galeria de capturas passou a mostrar Início, Transações, Nova transação e Nova meta, todas no modo escuro |
