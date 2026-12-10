@@ -236,6 +236,30 @@ exceto `DataTransacoesTests` (ver limitação WAL abaixo).
   e observar o texto (efeito mais visível em fontes pequenas); com a correção,
   o texto renderiza nítido.
 
+## 13. Literais de design espalhados (agora proibidos)
+
+- **Sintoma**: raios (10/7/14/6/4/8) e tamanhos de fonte (11–34) copiados
+  literalmente por dezenas de pontos no XAML; nenhuma fonte única para "raio
+  de cartão" ou "fonte de título". Qualquer restyle exigia caça-literal e os
+  diálogos "esquecidos" divergiam primeiro.
+- **Causa raiz**: tokens de design inexistiam — só as cores tinham paleta.
+- **Correção (D-21, restyle do modo escuro)**: tokens em `Global.xaml`:
+  `RaioCard`=8, `RaioControle`=6, `RaioItem`=6, `RaioMinimo`=3;
+  `FonteLegenda`=11 … `FonteHero`=34; `FontePrincipal` =
+  "Segoe UI Variable Display, Segoe UI" (única ocorrência da pilha de fontes).
+  Tema claro inalterado em cor; tema escuro adotou a paleta grafite do
+  redesign (#111214/#16171A/#1B1C20, accent #3B6FD4). `BotaoPerigo` não usa
+  mais `#FFFFFF` fixo (`BrushBranco`). Elevação continua por degraus de cor —
+  a sombra (`ShadowOpacity`/`ColorShadow` do anexo do redesign) não foi
+  reintroduzida (D-20).
+- **Guardas**: `ConsistenciaProjetoTests.XamlSemLiteraisDeDesign` — qualquer
+  `CornerRadius="N"`, `FontSize="N"` ou `FontFamily` fora de `FontePrincipal`
+  em `src/**/*.xaml` reprova a suíte. `CapturaTests` continua fixando as
+  cores-âncora do escuro (Card/Campo/Toggle/Hoje/Excluir) com os valores da
+  nova paleta.
+- **Reprodução manual**: qualquer `.xaml` com raio ou fonte literal falha no
+  teste acima com a lista de ofensores.
+
 ---
 
 ## Exclusões do CI (e por quê)

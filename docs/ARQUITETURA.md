@@ -44,10 +44,11 @@ Toda operação que combina mais de um comando (aplicar/resgatar meta, atualizar
 
 ## UI e temas
 
-- Paletas em `Themes/Palette.Light.xaml` e `Palette.Dark.xaml`; `TemaManager` troca o dicionário de recursos em tempo de execução e persiste a escolha em `settings.json` (padrão: seguir o sistema, via registro do Windows).
+- Paletas em `Themes/Palette.Light.xaml` e `Palette.Dark.xaml`; `TemaManager` troca o dicionário de recursos em tempo de execução e persiste a escolha em `settings.json` (padrão: seguir o sistema, via registro do Windows). A paleta escura foi renovada na rodada 12 (D-21): grafite neutro (#111214/#16171A/#1B1C20), accent #3B6FD4; a clara não mudou de cor (só ganhou a chave `BrushBranco`). Elevação continua por degraus de cor — nenhum `Effect` em contêiner (D-20).
+- **Tokens de design (D-21)** em `Themes/Global.xaml`: raios `RaioCard`=8, `RaioControle`=6, `RaioItem`=6, `RaioMinimo`=3; fontes `FonteLegenda`=11 … `FonteHero`=34 (e `FonteTitulo`=20) e `FontePrincipal` = "Segoe UI Variable Display, Segoe UI" (única ocorrência da pilha de fontes). Nenhum `.xaml` tem `CornerRadius`/`FontSize`/`FontFamily` literal — garantido por `ConsistenciaProjetoTests.XamlSemLiteraisDeDesign`. Os valores do tema claro acompanham automaticamente (tokens são compartilhados); só as cores são por paleta.
 - `Themes/Global.xaml` concentra estilos (botões, campos, ComboBox, calendário, listas, barra de progresso, scrollbar fina); os componentes usam `DynamicResource`, então a troca de tema é instantânea.
 - Barra de título acompanha o modo escuro do Windows via `DwmSetWindowAttribute` (`Views/JanelaNativa.cs`), com fallback silencioso.
-- Ícones reaproveitam os PNGs da versão JavaFX (empacotados como recursos).
+- Ícones reaproveitam os PNGs da versão JavaFX (empacotados como recursos). Os ícones de categoria/linha são **tingidos por tema** em runtime (`Icones.CorIconeCategoria()` → `BrushAccentTexto` do tema ativo, preservando o alpha — mesmo mecanismo de `CorIconeNav`, D-18): os PNGs roxos originais destoavam da paleta neutra.
 
 ### Convenções e pegadinhas de template (protegidas por teste)
 

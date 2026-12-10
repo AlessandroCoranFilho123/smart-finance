@@ -90,7 +90,7 @@ roxos do side menu difíceis de enxergar, logo/título desalinhados e botões
 | Ícones do side menu (roxos) | **CORRIGIDO** — recoloração em runtime preservando alpha (`Icones.CarregarTintido`): brancos no escuro, pretos no claro; reaplicados a cada troca de tema |
 | Logo e título "Smart Finance" centralizados no card da sidebar | **FEITO** (subtítulo centralizado junto, por coesão do bloco) |
 | "Carteiras"/"Transferir" alinhados ao card de saldos | **FEITO** — largura dos botões = largura exata do card (Binding ao `ActualWidth`) |
-| Revisão completa das cores do modo claro | **PENDENTE DO USUÁRIO** — aguardando o anexo de referência ("anti ai slop design"); o restante da paleta clara não foi alterado nesta rodada para não conflitar com a referência |
+| Revisão completa das cores do modo claro | **ENCERRADA (rodada 12, D-21)** — o anexo do redesign (paleta grafite escura + raios 8/6/3 + fonte) chegou e foi aplicado; o modo claro permaneceu inalterado por decisão (o anexo era do tema escuro); ver rodada 12 abaixo |
 
 ## Rodada 10 (12/2026) — Fase C: "A pagar" + lembretes de pagamento (D-19)
 
@@ -119,3 +119,19 @@ Relato do usuário: texto da UI com aspecto de "borrão", visível sobretudo no 
 | Guardas | `ConsistenciaProjetoTests.XamlSemEffectEmConteiner` (novo, varre `src/**/*.xaml`); `CapturaTests` ajustado à nova cor; REGRESSAO.md §12 |
 | Capturas | Todas as 25 regeneradas em 09/12/2026 com o tema corrigido |
 | Testes | 265 unitários verdes (`dotnet test tests/SmartFinance.Tests -c Release`) |
+
+## Rodada 12 (12/2026) — restyle do modo escuro (D-21)
+
+Anexo do usuário: `Palette.Dark.xaml` (paleta grafite neutra, um accent #3B6FD4) + mockup "Smart Finance — UI escura" (HTML; usado só como referência de cor/raio/fonte — layout/estrutura preservados, nenhum elemento removido ou adicionado). Trabalho feito na branch `ui/restyle-escuro`, em commits pequenos e verdes.
+
+| Item | Resultado |
+|---|---|
+| Paleta escura | **SUBSTITUÍDA** — grafite neutro (#111214/#16171A/#1B1C20, bordas #2C2E34, campos #17181C, accent #3B6FD4); `ShadowOpacity`/`ColorShadow` do anexo **não** incorporados (D-20) |
+| Modo claro | **INALTERADO em cor** — ganhou só `BrushBranco` (#FFFFFF, usado pelo `BotaoPerigo` no lugar do `#FFFFFF` fixo) |
+| Raios | **TOKENIZADOS** — `RaioCard`=8, `RaioControle`=6, `RaioItem`=6, `RaioMinimo`=3; todo `CornerRadius` literal saiu do XAML |
+| Fonte | **MANTIDA** (`Segoe UI Variable Display, Segoe UI`; trocar exigiria empacotar a fonte) e **centralizada** em `FontePrincipal`; escala completa 11–34 (`FonteLegenda`…`FonteHero`); literais removidos |
+| Ícones de categoria/linha | **Tingidos pelo tema** (`CorIconeCategoria()` → `BrushAccentTexto`, preserva alpha); PNGs roxos destoavam da paleta neutra |
+| Estados de interação | **MANTIDOS** (hover/selecionado/foco/desabilitado ajustados à paleta) |
+| Guardas | `ConsistenciaProjetoTests.XamlSemLiteraisDeDesign` (novo): `CornerRadius`/`FontSize` numéricos ou fonte fora do token reprovam a suíte; `CapturaTests` com as 6 cores-âncora novas; `ContrasteTests` verde sem alteração de pares |
+| Testes | 266 unitários verdes; GUI 14/15 — falha pré-existente e não relacionada (`DataTransacoesTests.SeletoresDeData_Existem_E_CalendarioAbre`, reproduzida no `main` via stash) |
+| Não feito | Sem bump de versão, sem release — a mudança vai para quem usa o app apenas quando o usuário decidir publicar (Publicar.ps1) |
