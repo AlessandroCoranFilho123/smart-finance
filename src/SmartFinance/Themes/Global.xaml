@@ -41,19 +41,16 @@
     </Style>
 
     <!-- ===== Cartões ===== -->
+    <!-- SEM DropShadowEffect: Effect num contêiner rasteriza todo o subtree e
+         desliga o ClearType — o texto dentro do cartão ficava embaçado (efeito
+         de "borrão" visível sobretudo no tema escuro). A separação do cartão
+         sobre o fundo vem do fundo + borda. Ver docs/REGRESSAO.md §12. -->
     <Style x:Key="Card" TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource BrushCard}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BrushCardBorder}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="14" />
         <Setter Property="Padding" Value="20" />
-        <Setter Property="Effect">
-            <Setter.Value>
-                <DropShadowEffect Color="{DynamicResource ColorShadow}"
-                                  Opacity="{DynamicResource ShadowOpacity}"
-                                  BlurRadius="18" ShadowDepth="3" Direction="270" />
-            </Setter.Value>
-        </Setter>
     </Style>
 
     <!-- ===== Botões ===== -->
@@ -456,11 +453,6 @@
                                     Margin="0,4,8,8"
                                     Padding="5"
                                     MinWidth="{TemplateBinding ActualWidth}">
-                                <Border.Effect>
-                                    <DropShadowEffect Color="{DynamicResource ColorShadow}"
-                                                      Opacity="{DynamicResource ShadowOpacity}"
-                                                      BlurRadius="16" ShadowDepth="3" Direction="270" />
-                                </Border.Effect>
                                 <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
                             </Border>
                         </Popup>

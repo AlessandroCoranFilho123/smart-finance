@@ -1,21 +1,21 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Paleta escura (meio azulado) — todos os pares texto/fundo com contraste
+    <!-- Paleta escura — todos os pares texto/fundo com contraste
          WCAG AA ≥ 4,5:1 (verificado por ContrasteTests). O accent tem duas peças:
          BrushAccent (fundo de botões/navegação, escuro o bastante para texto
          branco) e BrushAccentTexto (claro, para textos/links sobre cartões). -->
     <Color x:Key="ColorAccent">#4062F2</Color>
-    <Color x:Key="ColorShadow">#000000</Color>
 
     <SolidColorBrush x:Key="BrushBg" Color="#0F131C" />
     <SolidColorBrush x:Key="BrushSidebar" Color="#121724" />
     <SolidColorBrush x:Key="BrushCard" Color="#171D2B" />
     <SolidColorBrush x:Key="BrushCardBorder" Color="#2E3750" />
     <SolidColorBrush x:Key="BrushDivider" Color="#222A3C" />
-    <SolidColorBrush x:Key="BrushTextPrimary" Color="#E9EDF6" />
-    <SolidColorBrush x:Key="BrushTextSecondary" Color="#97A1B8" />
+    <!-- Textos clareados (era #E9EDF6 / #97A1B8): mais contraste no fundo
+         escuro e matiz menos azulado — legibilidade, não só estética. -->
+    <SolidColorBrush x:Key="BrushTextPrimary" Color="#F4F6FB" />
+    <SolidColorBrush x:Key="BrushTextSecondary" Color="#A9B3C9" />
     <SolidColorBrush x:Key="BrushAccent" Color="#4062F2" />
     <SolidColorBrush x:Key="BrushAccentHover" Color="#3555DB" />
     <SolidColorBrush x:Key="BrushAccentTexto" Color="#8FA6FF" />
@@ -34,6 +34,4 @@
          o accent sólido com texto branco (bom contraste sobre a sidebar). -->
     <SolidColorBrush x:Key="BrushNavSelecionado" Color="#4062F2" />
     <SolidColorBrush x:Key="BrushNavSelecionadoTexto" Color="#FFFFFF" />
-
-    <sys:Double x:Key="ShadowOpacity">0.35</sys:Double>
 </ResourceDictionary>

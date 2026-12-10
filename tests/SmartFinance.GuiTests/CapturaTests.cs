@@ -214,7 +214,7 @@ public class CapturaTests : IDisposable
     {
         bool escuro = sufixo == "escuro";
         var corSelecionado = escuro ? Cor(0x33, 0xC9, 0x8D) : Cor(0x15, 0x80, 0x3D);
-        var corNaoSelecionado = escuro ? Cor(0x97, 0xA1, 0xB8) : Cor(0x5D, 0x68, 0x80);
+        var corNaoSelecionado = escuro ? Cor(0xA9, 0xB3, 0xC9) : Cor(0x5D, 0x68, 0x80);
 
         using var captura = dialogo.Capture();
         var retJanela = dialogo.BoundingRectangle;

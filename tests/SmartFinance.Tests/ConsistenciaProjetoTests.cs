@@ -18,6 +18,11 @@ namespace SmartFinance.Tests;
 ///    além do assemblyIdentity, gerando um manifest inválido (erro SxS).
 ///    O teste valida a estrutura do manifest e a consistência de versão
 ///    entre app.manifest, csproj e SmartFinance.iss.
+/// 3. Effect em contêiner (bug do "texto embaçado", relatado pelo usuário):
+///    um DropShadowEffect/BlurEffect em um Border/Grid que CONTÉM texto faz o
+///    WPF rasterizar o subtree inteiro e desligar o ClearType — o texto fica
+///    com aspecto borrado, sobretudo no tema escuro. Nenhum .xaml do app pode
+///    ter Effect (a separação de cartões é fundo + borda).
 /// </summary>
 public class ConsistenciaProjetoTests
 {
@@ -85,6 +90,34 @@ public class ConsistenciaProjetoTests
         var versaoCsproj = Regex.Match(File.ReadAllText(csproj), "<Version>([^<]+)</Version>").Groups[1].Value;
 
         Assert.Equal(versaoCsproj + ".0", versaoManifest);
+    }
+
+    [Fact]
+    public void XamlSemEffectEmConteiner()
+    {
+        // Ver docs/REGRESSAO.md §12. Um Effect em qualquer contêiner que
+        // contenha texto desliga o ClearType e deixa a UI embaçada.
+        var raiz = EncontrarRaiz();
+        var ofensores = new List<string>();
+        foreach (var arquivo in Directory.EnumerateFiles(Path.Combine(raiz, "src"), "*.xaml", SearchOption.AllDirectories))
+        {
+            if (arquivo.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}")
+                || arquivo.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}"))
+            {
+                continue;
+            }
+
+            // comentários podem citar os nomes dos efeitos na explicação
+            var conteudo = Regex.Replace(File.ReadAllText(arquivo), "<!--.*?-->", "", RegexOptions.Singleline);
+            if (Regex.IsMatch(conteudo, @"(\.Effect>|Property=""Effect""|DropShadowEffect|BlurEffect)"))
+            {
+                ofensores.Add(Path.GetRelativePath(raiz, arquivo));
+            }
+        }
+
+        Assert.True(ofensores.Count == 0,
+            "Effect em XAML (texto ficaria embaçado — use fundo/borda para elevação): "
+            + string.Join(", ", ofensores));
     }
 
     [Fact]

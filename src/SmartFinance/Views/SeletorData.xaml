@@ -17,17 +17,14 @@
                AllowsTransparency="True"
                StaysOpen="False"
                PopupAnimation="Fade">
+            <!-- Sem DropShadowEffect: Effect num contêiner com texto desliga o
+                 ClearType e deixa o conteúdo embaçado (docs/REGRESSAO.md §12) -->
             <Border Background="{DynamicResource BrushCard}"
                     BorderBrush="{DynamicResource BrushCardBorder}"
                     BorderThickness="1"
                     CornerRadius="10"
                     Margin="0,4,8,8"
                     Padding="8">
-                <Border.Effect>
-                    <DropShadowEffect Color="{DynamicResource ColorShadow}"
-                                      Opacity="{DynamicResource ShadowOpacity}"
-                                      BlurRadius="16" ShadowDepth="3" Direction="270" />
-                </Border.Effect>
                 <Calendar x:Name="Calendario" />
             </Border>
         </Popup>

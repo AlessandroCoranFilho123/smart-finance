@@ -106,3 +106,16 @@ pagamento, valendo para cartão e para esses compromissos.
 | Exclusão | **DECISÃO** — excluir o compromisso NÃO estorna transações dos meses pagos (dinheiro que de fato saiu; diferente do estorno D-10) |
 | Conta ativa/pausada | **IMPLEMENTADO** — compromisso inativo sai dos lembretes e do "Total mensal", sem perder o histórico |
 | Testes | +12 (`PagamentoPessoalTests`) — validações, pagamento com/sem lançamento, saldo insuficiente não avança vencimento, exclusão preserva transações, lembretes incluem vencidos e excluem pausados — 264 unitários verdes |
+
+## Rodada 11 (12/2026) — texto embaçado (ClearType desligado por Effect em contêiner)
+
+Relato do usuário: texto da UI com aspecto de "borrão", visível sobretudo no tema escuro.
+
+| Item | Resultado |
+|---|---|
+| Causa raiz | `DropShadowEffect` em contêineres com texto (estilo `Card`, popup do SeletorData, template de combo) — o WPF rasteriza o subtree e desliga o ClearType |
+| Correção | Removidos todos os `DropShadowEffect` e os recursos `ColorShadow`/`ShadowOpacity` de ambas as paletas; separação de cartões/popups via fundo + borda |
+| Tema escuro | Textos clareados (#E9EDF6 → #F4F6FB; #97A1B8 → #A9B3C9) para compensar a perda de peso visual; contraste ≥ 4,5:1 mantido (ContrasteTests) |
+| Guardas | `ConsistenciaProjetoTests.XamlSemEffectEmConteiner` (novo, varre `src/**/*.xaml`); `CapturaTests` ajustado à nova cor; REGRESSAO.md §12 |
+| Capturas | Todas as 25 regeneradas em 09/12/2026 com o tema corrigido |
+| Testes | 265 unitários verdes (`dotnet test tests/SmartFinance.Tests -c Release`) |

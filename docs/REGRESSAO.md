@@ -211,6 +211,31 @@ exceto `DataTransacoesTests` (ver limitação WAL abaixo).
   saldo de 500 → saldo ficava −886,56. Agora: com entrada 75,33, sai só a
   entrada; cada parcela paga debita 81,95 (validando saldo).
 
+## 12. Effect em contêiner → texto embaçado (ClearType desligado)
+
+- **Sintoma**: o texto de toda a UI (soprattutto no tema escuro) aparecia
+  borrado/embaçado — "borrão" visível nas capturas e relatado pelo usuário.
+- **Causa raiz**: `DropShadowEffect` em contêineres que contêm texto (estilo
+  `Card` em Global.xaml, popup do SeletorData, template de combo). No WPF, um
+  `Effect` desliga o ClearType para o subtree inteiro (rasterização), e o
+  texto passa a ser renderizado com suavização grayscale — o aspecto de
+  "borrão". Não é defeito de fonte nem de tema.
+- **Correção**: removidos todos os `DropShadowEffect`; a separação de cartões
+  e popups sobre o fundo passa a vir de fundo + borda (BrushCard +
+  BrushCardBorder). Removidos também os recursos `ColorShadow`/`ShadowOpacity`
+  das duas paletas. Por consequência, os textos do tema escuro foram
+  clareados (#E9EDF6 → #F4F6FB; #97A1B8 → #A9B3C9) para compensar a perda de
+  peso visual da sombra e reforçar o contraste.
+- **Guardas**: `ConsistenciaProjetoTests.XamlSemEffectEmConteiner` — nenhum
+  .xaml em `src/` pode conter `Effect`/`DropShadowEffect`/`BlurEffect`
+  (comentários são ignorados na checagem). `ContrasteTests` continua
+  garantindo os pares texto/fundo ≥ 4,5:1 com as cores novas.
+  `CapturaTests` foi ajustado para a nova cor de texto secundário no escuro e
+  todas as capturas foram regeneradas (09/12/2026).
+- **Reprodução manual**: versão anterior → abrir qualquer tela no tema escuro
+  e observar o texto (efeito mais visível em fontes pequenas); com a correção,
+  o texto renderiza nítido.
+
 ---
 
 ## Exclusões do CI (e por quê)
