@@ -37,7 +37,7 @@
     </Style>
 
     <Style x:Key="TituloSecao" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontSize" Value="{StaticResource FonteSecao}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Foreground" Value="{DynamicResource BrushTextPrimary}" />
     </Style>
@@ -63,7 +63,7 @@
         <Setter Property="Background" Value="{DynamicResource BrushCard}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BrushCardBorder}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="CornerRadius" Value="{StaticResource RaioCard}" />
         <Setter Property="Padding" Value="20" />
     </Style>
 
@@ -82,7 +82,7 @@
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="fundo"
                             Background="{TemplateBinding Background}"
-                            CornerRadius="10"
+                            CornerRadius="{StaticResource RaioControle}"
                             Padding="{TemplateBinding Padding}">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
                                           RecognizesAccessKey="True" />
@@ -112,7 +112,7 @@
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="fundo"
                             Background="{TemplateBinding Background}"
-                            CornerRadius="10"
+                            CornerRadius="{StaticResource RaioControle}"
                             Padding="{TemplateBinding Padding}">
                         <!-- TextBlock em vez de ContentPresenter: o estilo implícito
                              de TextBlock (SF-025) venceria o Foreground do botão e
@@ -146,7 +146,7 @@
                                             Background="{TemplateBinding Background}"
                                             BorderBrush="{DynamicResource BrushFieldBorder}"
                                             BorderThickness="1"
-                                            CornerRadius="10"
+                                            CornerRadius="{StaticResource RaioControle}"
                                             Padding="{TemplateBinding Padding}">
                                         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                                           VerticalAlignment="Center" />
@@ -181,7 +181,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{DynamicResource BrushFieldBorder}"
                             BorderThickness="1"
-                            CornerRadius="10"
+                            CornerRadius="{StaticResource RaioControle}"
                             Padding="{TemplateBinding Padding}">
                         <TextBlock Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -205,7 +205,7 @@
 
     <!-- Botão de ação destrutiva/cancelamento: vermelho sólido com texto branco -->
     <Style x:Key="BotaoPerigo" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="Foreground" Value="{DynamicResource BrushBranco}" />
         <Setter Property="Background" Value="{DynamicResource BrushSaida}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Template">
@@ -213,7 +213,7 @@
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="fundo"
                             Background="{TemplateBinding Background}"
-                            CornerRadius="10"
+                            CornerRadius="{StaticResource RaioControle}"
                             Padding="{TemplateBinding Padding}">
                         <!-- ver nota do TextBlock no BotaoPrimario -->
                         <TextBlock Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
@@ -250,14 +250,14 @@
 
     <Style x:Key="BotaoNav" TargetType="RadioButton">
         <Setter Property="Foreground" Value="{DynamicResource BrushTextSecondary}" />
-        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontSize" Value="{StaticResource FonteMedia}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
                     <Border x:Name="fundo"
                             Background="Transparent"
-                            CornerRadius="10"
+                            CornerRadius="{StaticResource RaioControle}"
                             Padding="14,11">
                         <ContentPresenter VerticalAlignment="Center" />
                     </Border>
@@ -290,7 +290,7 @@
                             Background="{DynamicResource BrushFieldBg}"
                             BorderBrush="{DynamicResource BrushFieldBorder}"
                             BorderThickness="1"
-                            CornerRadius="10"
+                            CornerRadius="{StaticResource RaioControle}"
                             Padding="0,10">
                         <!-- TextBlock com Binding completo (não TemplateBinding):
                              o Foreground do botão muda com o estado marcado e o
@@ -363,7 +363,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="1"
-                            CornerRadius="10">
+                            CornerRadius="{StaticResource RaioControle}">
                         <!-- Sem Margin=Padding: o TextBoxView interno já aplica o
                              Padding do controle; aplicá-lo aqui também dobraria o
                              espaçamento e deixaria o campo mais alto que os outros
@@ -406,7 +406,7 @@
                                             Background="{DynamicResource BrushFieldBg}"
                                             BorderBrush="{DynamicResource BrushFieldBorder}"
                                             BorderThickness="1"
-                                            CornerRadius="10">
+                                            CornerRadius="{StaticResource RaioControle}">
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*" />
@@ -463,7 +463,7 @@
                             <Border Background="{DynamicResource BrushCard}"
                                     BorderBrush="{DynamicResource BrushCardBorder}"
                                     BorderThickness="1"
-                                    CornerRadius="10"
+                                    CornerRadius="{StaticResource RaioCard}"
                                     Margin="0,4,8,8"
                                     Padding="5"
                                     MinWidth="{TemplateBinding ActualWidth}">
@@ -481,7 +481,7 @@
                     <Setter Property="Template">
                         <Setter.Value>
                             <ControlTemplate TargetType="ComboBoxItem">
-                                <Border x:Name="fundo" Background="Transparent" CornerRadius="7" Padding="10,8">
+                                <Border x:Name="fundo" Background="Transparent" CornerRadius="{StaticResource RaioItem}" Padding="10,8">
                                     <ContentPresenter VerticalAlignment="Center" />
                                 </Border>
                                 <ControlTemplate.Triggers>
@@ -510,7 +510,7 @@
     <Style x:Key="BotaoDiaCalendario" TargetType="CalendarDayButton">
         <Setter Property="MinWidth" Value="28" />
         <Setter Property="MinHeight" Value="28" />
-        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontSize" Value="{StaticResource FontePequena}" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Cursor" Value="Hand" />
@@ -518,7 +518,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="CalendarDayButton">
                     <Grid>
-                        <Border x:Name="fundo" Background="Transparent" CornerRadius="7" />
+                        <Border x:Name="fundo" Background="Transparent" CornerRadius="{StaticResource RaioItem}" />
                         <!-- TextBlock real (não ContentPresenter): o estilo implícito
                              de TextBlock venceria Foreground herdado/anexado, mas
                              perde para os triggers do template abaixo -->
@@ -561,7 +561,7 @@
 
     <Style x:Key="BotaoMesCalendario" TargetType="CalendarButton">
         <Setter Property="MinHeight" Value="36" />
-        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontSize" Value="{StaticResource FontePequena}" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Cursor" Value="Hand" />
@@ -569,7 +569,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="CalendarButton">
                     <Grid>
-                        <Border x:Name="fundo" Background="Transparent" CornerRadius="7" />
+                        <Border x:Name="fundo" Background="Transparent" CornerRadius="{StaticResource RaioItem}" />
                         <TextBlock x:Name="texto" Text="{TemplateBinding Content}"
                                    HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3" />
                     </Grid>
@@ -616,11 +616,11 @@
                     <ControlTemplate.Resources>
                         <DataTemplate x:Key="{x:Static CalendarItem.DayTitleTemplateResourceKey}">
                             <TextBlock Text="{Binding}" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                       FontSize="11" FontWeight="SemiBold" Margin="2,4"
+                                       FontSize="{StaticResource FonteLegenda}" FontWeight="SemiBold" Margin="2,4"
                                        Foreground="{DynamicResource BrushTextSecondary}" />
                         </DataTemplate>
                         <ControlTemplate x:Key="BotaoSetaAnterior" TargetType="Button">
-                            <Border x:Name="fundo" Background="Transparent" CornerRadius="6">
+                            <Border x:Name="fundo" Background="Transparent" CornerRadius="{StaticResource RaioControle}">
                                 <Path Data="M 9 2 L 3 9 L 9 16" StrokeThickness="2"
                                       
                                       Stroke="{DynamicResource BrushTextSecondary}" />
@@ -633,7 +633,7 @@
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
                         <ControlTemplate x:Key="BotaoSetaProxima" TargetType="Button">
-                            <Border x:Name="fundo" Background="Transparent" CornerRadius="6">
+                            <Border x:Name="fundo" Background="Transparent" CornerRadius="{StaticResource RaioControle}">
                                 <Path Data="M 3 2 L 9 9 L 3 16" StrokeThickness="2"
                                       
                                       Stroke="{DynamicResource BrushTextSecondary}" />
@@ -646,7 +646,7 @@
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
                         <ControlTemplate x:Key="BotaoCabecalho" TargetType="Button">
-                            <Border x:Name="fundo" Background="Transparent" CornerRadius="6" Padding="10,2">
+                            <Border x:Name="fundo" Background="Transparent" CornerRadius="{StaticResource RaioControle}" Padding="10,2">
                                 <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
                                                   TextElement.Foreground="{DynamicResource BrushTextPrimary}" />
                             </Border>
@@ -672,7 +672,7 @@
                             <Button x:Name="PART_PreviousButton" Grid.Column="0" Width="28" Height="24"
                                     Focusable="False" Template="{StaticResource BotaoSetaAnterior}" />
                             <Button x:Name="PART_HeaderButton" Grid.Column="1" Height="24"
-                                    FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Center"
+                                    FontSize="{StaticResource FonteNormal}" FontWeight="SemiBold" HorizontalAlignment="Center"
                                     Focusable="False" Template="{StaticResource BotaoCabecalho}" />
                             <Button x:Name="PART_NextButton" Grid.Column="2" Width="28" Height="24"
                                     Focusable="False" Template="{StaticResource BotaoSetaProxima}" />
@@ -746,7 +746,7 @@
                             <ControlTemplate TargetType="ListBoxItem">
                                 <Border x:Name="fundo"
                                         Background="Transparent"
-                                        CornerRadius="10"
+                                        CornerRadius="{StaticResource RaioItem}"
                                         Padding="10,6">
                                     <ContentPresenter />
                                 </Border>
@@ -778,8 +778,8 @@
             <Setter.Value>
                 <ControlTemplate TargetType="ProgressBar">
                     <Grid>
-                        <Border x:Name="PART_Track" Background="{TemplateBinding Background}" CornerRadius="4" />
-                        <Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}" CornerRadius="4"
+                        <Border x:Name="PART_Track" Background="{TemplateBinding Background}" CornerRadius="{StaticResource RaioMinimo}" />
+                        <Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}" CornerRadius="{StaticResource RaioMinimo}"
                                 HorizontalAlignment="Left" />
                     </Grid>
                 </ControlTemplate>
@@ -801,7 +801,7 @@
                                     <Thumb.Template>
                                         <ControlTemplate TargetType="Thumb">
                                             <Border Background="{DynamicResource BrushTextSecondary}"
-                                                    Opacity="0.35" CornerRadius="4" Margin="2" />
+                                                    Opacity="0.35" CornerRadius="{StaticResource RaioMinimo}" Margin="2" />
                                         </ControlTemplate>
                                     </Thumb.Template>
                                 </Thumb>
@@ -829,7 +829,7 @@
                 <ControlTemplate TargetType="ToolTip">
                     <Border Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="1" CornerRadius="8" Padding="10,6">
+                            BorderThickness="1" CornerRadius="{StaticResource RaioCard}" Padding="10,6">
                         <ContentPresenter />
                     </Border>
                 </ControlTemplate>
