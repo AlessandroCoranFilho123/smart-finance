@@ -22,7 +22,7 @@
             <Border Background="{DynamicResource BrushCard}"
                     BorderBrush="{DynamicResource BrushCardBorder}"
                     BorderThickness="1"
-                    CornerRadius="10"
+                    CornerRadius="{StaticResource RaioCard}"
                     Margin="0,4,8,8"
                     Padding="8">
                 <Calendar x:Name="Calendario" />

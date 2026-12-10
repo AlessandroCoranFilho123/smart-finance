@@ -28,15 +28,15 @@
                 </Grid.ColumnDefinitions>
                 <StackPanel>
                     <TextBlock Text="Total em aberto" Style="{StaticResource TextoSecundario}" />
-                    <TextBlock x:Name="TxtAberto" Text="R$ 0,00" FontSize="16" FontWeight="Bold" Margin="0,3,0,0" />
+                    <TextBlock x:Name="TxtAberto" Text="R$ 0,00" FontSize="{StaticResource FonteDestaque}" FontWeight="Bold" Margin="0,3,0,0" />
                 </StackPanel>
                 <StackPanel Grid.Column="1">
                     <TextBlock Text="Parcelas por mês" Style="{StaticResource TextoSecundario}" />
-                    <TextBlock x:Name="TxtParcelasMes" Text="R$ 0,00" FontSize="16" FontWeight="Bold" Margin="0,3,0,0" />
+                    <TextBlock x:Name="TxtParcelasMes" Text="R$ 0,00" FontSize="{StaticResource FonteDestaque}" FontWeight="Bold" Margin="0,3,0,0" />
                 </StackPanel>
                 <StackPanel Grid.Column="2">
                     <TextBlock Text="Vencendo em até 7 dias" Style="{StaticResource TextoSecundario}" />
-                    <TextBlock x:Name="TxtVencendo" Text="0 compra(s)" FontSize="16" FontWeight="Bold" Margin="0,3,0,0" />
+                    <TextBlock x:Name="TxtVencendo" Text="0 compra(s)" FontSize="{StaticResource FonteDestaque}" FontWeight="Bold" Margin="0,3,0,0" />
                 </StackPanel>
             </Grid>
         </Border>
