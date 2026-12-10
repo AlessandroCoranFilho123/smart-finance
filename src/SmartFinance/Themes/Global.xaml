@@ -250,7 +250,7 @@
 
     <Style x:Key="BotaoNav" TargetType="RadioButton">
         <Setter Property="Foreground" Value="{DynamicResource BrushTextSecondary}" />
-        <Setter Property="FontSize" Value="{StaticResource FonteMedia}" />
+        <Setter Property="FontSize" Value="{StaticResource FonteNormal}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <Setter.Value>
@@ -258,9 +258,9 @@
                     <Border x:Name="fundo"
                             Background="Transparent"
                             CornerRadius="{StaticResource RaioControle}"
-                            Padding="14,11">
-                        <!-- Conteúdo centralizado na horizontal, como o botão de
-                             tema (que usa o template de botão, sempre centralizado) -->
+                            Padding="6,9">
+                        <!-- Conteúdo centralizado no eixo (itens empilhados: ícone
+                             acima do texto — mock C escolhido pelo usuário) -->
                         <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
                     </Border>
                     <ControlTemplate.Triggers>

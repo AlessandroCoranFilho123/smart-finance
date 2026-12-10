@@ -37,61 +37,63 @@
                 </StackPanel>
 
                 <StackPanel Grid.Row="1" Margin="14,8,14,0">
+                    <!-- Opção C (mock escolhido pelo usuário): itens empilhados —
+                         ícone acima do texto, ambos centralizados no eixo, como
+                         o cabeçalho "Smart Finance". -->
                     <RadioButton x:Name="NavInicio" Style="{StaticResource BotaoNav}"
                                  GroupName="navegacao" IsChecked="True" Checked="AoNavegar">
-                        <StackPanel Orientation="Horizontal">
-                            <Image x:Name="IconeNavInicio" Width="18" Height="18" Stretch="Uniform" />
-                            <TextBlock Text="Início" Style="{StaticResource TextoNav}" Margin="12,0,0,0" />
+                        <StackPanel>
+                            <Image x:Name="IconeNavInicio" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" />
+                            <TextBlock Text="Início" Style="{StaticResource TextoNav}" Margin="0,5,0,0" HorizontalAlignment="Center" />
                         </StackPanel>
                     </RadioButton>
 
                     <RadioButton x:Name="NavTransacoes" Style="{StaticResource BotaoNav}"
                                  GroupName="navegacao" Checked="AoNavegar" Margin="0,4,0,0">
-                        <StackPanel Orientation="Horizontal">
-                            <Image x:Name="IconeNavTransacoes" Width="18" Height="18" Stretch="Uniform" />
-                            <TextBlock Text="Transações" Style="{StaticResource TextoNav}" Margin="12,0,0,0" />
+                        <StackPanel>
+                            <Image x:Name="IconeNavTransacoes" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" />
+                            <TextBlock Text="Transações" Style="{StaticResource TextoNav}" Margin="0,5,0,0" HorizontalAlignment="Center" />
                         </StackPanel>
                     </RadioButton>
 
                     <RadioButton x:Name="NavMetas" Style="{StaticResource BotaoNav}"
                                  GroupName="navegacao" Checked="AoNavegar" Margin="0,4,0,0">
-                        <StackPanel Orientation="Horizontal">
-                            <Image x:Name="IconeNavMetas" Width="18" Height="18" Stretch="Uniform" />
-                            <TextBlock Text="Metas" Style="{StaticResource TextoNav}" Margin="12,0,0,0" />
+                        <StackPanel>
+                            <Image x:Name="IconeNavMetas" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" />
+                            <TextBlock Text="Metas" Style="{StaticResource TextoNav}" Margin="0,5,0,0" HorizontalAlignment="Center" />
                         </StackPanel>
                     </RadioButton>
 
                     <RadioButton x:Name="NavCartoes" Style="{StaticResource BotaoNav}"
                                  GroupName="navegacao" Checked="AoNavegar" Margin="0,4,0,0">
-                        <StackPanel Orientation="Horizontal">
-                            <Image x:Name="IconeNavCartoes" Width="18" Height="18" Stretch="Uniform" />
-                            <TextBlock Text="Cartão" Style="{StaticResource TextoNav}" Margin="12,0,0,0" />
+                        <StackPanel>
+                            <Image x:Name="IconeNavCartoes" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" />
+                            <TextBlock Text="Cartão" Style="{StaticResource TextoNav}" Margin="0,5,0,0" HorizontalAlignment="Center" />
                         </StackPanel>
                     </RadioButton>
 
                     <RadioButton x:Name="NavAPagar" Style="{StaticResource BotaoNav}"
                                  GroupName="navegacao" Checked="AoNavegar" Margin="0,4,0,0">
-                        <StackPanel Orientation="Horizontal">
-                            <Image x:Name="IconeNavAPagar" Width="18" Height="18" Stretch="Uniform" />
-                            <TextBlock Text="A pagar" Style="{StaticResource TextoNav}" Margin="12,0,0,0" />
+                        <StackPanel>
+                            <Image x:Name="IconeNavAPagar" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" />
+                            <TextBlock Text="A pagar" Style="{StaticResource TextoNav}" Margin="0,5,0,0" HorizontalAlignment="Center" />
                         </StackPanel>
                     </RadioButton>
 
                     <RadioButton x:Name="NavEmprestimos" Style="{StaticResource BotaoNav}"
                                  GroupName="navegacao" Checked="AoNavegar" Margin="0,4,0,0">
-                        <StackPanel Orientation="Horizontal">
-                            <Image x:Name="IconeNavEmprestimos" Width="18" Height="18" Stretch="Uniform" />
-                            <TextBlock Text="Empréstimos" Style="{StaticResource TextoNav}" Margin="12,0,0,0" />
+                        <StackPanel>
+                            <Image x:Name="IconeNavEmprestimos" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" />
+                            <TextBlock Text="Empréstimos" Style="{StaticResource TextoNav}" Margin="0,5,0,0" HorizontalAlignment="Center" />
                         </StackPanel>
                     </RadioButton>
                 </StackPanel>
 
                 <StackPanel Grid.Row="2" Margin="14,0,14,18">
-                    <Button x:Name="BotaoTema" Click="AlternarTema"
-                            HorizontalContentAlignment="Left" Padding="14,11">
-                        <StackPanel Orientation="Horizontal">
-                            <Image x:Name="IconeTema" Width="18" Height="18" Stretch="Uniform" />
-                            <TextBlock x:Name="TextoTema" Text="Tema escuro" Margin="12,0,0,0" />
+                    <Button x:Name="BotaoTema" Click="AlternarTema" Padding="6,9">
+                        <StackPanel>
+                            <Image x:Name="IconeTema" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" />
+                            <TextBlock x:Name="TextoTema" Text="Tema escuro" Margin="0,5,0,0" HorizontalAlignment="Center" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
