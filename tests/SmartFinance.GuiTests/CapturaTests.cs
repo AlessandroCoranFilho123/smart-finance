@@ -117,9 +117,9 @@ public class CapturaTests : IDisposable
     private void VerificarCoresDoCalendario(string sufixo, AutomationElement popup, AutomationElement seletor)
     {
         bool escuro = sufixo == "escuro";
-        var corCard = escuro ? System.Drawing.Color.FromArgb(0x17, 0x1D, 0x2B) : System.Drawing.Color.FromArgb(0xFF, 0xFF, 0xFF);
-        var corHoje = escuro ? System.Drawing.Color.FromArgb(0x24, 0x30, 0x4F) : System.Drawing.Color.FromArgb(0xE6, 0xEB, 0xFF);
-        var corCampo = escuro ? System.Drawing.Color.FromArgb(0x1C, 0x24, 0x34) : System.Drawing.Color.FromArgb(0xFF, 0xFF, 0xFF);
+        var corCard = escuro ? System.Drawing.Color.FromArgb(0x1B, 0x1C, 0x20) : System.Drawing.Color.FromArgb(0xFF, 0xFF, 0xFF);
+        var corHoje = escuro ? System.Drawing.Color.FromArgb(0x1F, 0x2A, 0x40) : System.Drawing.Color.FromArgb(0xE6, 0xEB, 0xFF);
+        var corCampo = escuro ? System.Drawing.Color.FromArgb(0x17, 0x18, 0x1C) : System.Drawing.Color.FromArgb(0xFF, 0xFF, 0xFF);
 
         // Capture() do popup devolve a região da janela principal: capturar a
         // própria janela garante uma única referência de coordenadas
@@ -213,8 +213,8 @@ public class CapturaTests : IDisposable
     private void VerificarCoresToggles(Window dialogo, string sufixo)
     {
         bool escuro = sufixo == "escuro";
-        var corSelecionado = escuro ? Cor(0x33, 0xC9, 0x8D) : Cor(0x15, 0x80, 0x3D);
-        var corNaoSelecionado = escuro ? Cor(0xA9, 0xB3, 0xC9) : Cor(0x5D, 0x68, 0x80);
+        var corSelecionado = escuro ? Cor(0x4C, 0xC3, 0x8A) : Cor(0x15, 0x80, 0x3D);
+        var corNaoSelecionado = escuro ? Cor(0xA3, 0xA7, 0xB0) : Cor(0x5D, 0x68, 0x80);
 
         using var captura = dialogo.Capture();
         var retJanela = dialogo.BoundingRectangle;
@@ -241,7 +241,7 @@ public class CapturaTests : IDisposable
     private void VerificarCoresBotoesEdicao(Window dialogo, string sufixo)
     {
         bool escuro = sufixo == "escuro";
-        var corExcluir = escuro ? Cor(0xF1, 0x6A, 0x70) : Cor(0xD1, 0x34, 0x38);
+        var corExcluir = escuro ? Cor(0xF0, 0x70, 0x7A) : Cor(0xD1, 0x34, 0x38);
         var corPrimario = escuro ? Cor(0xFF, 0xFF, 0xFF) : Cor(0xFF, 0xFF, 0xFF);
 
         using var captura = dialogo.Capture();

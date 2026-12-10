@@ -17,6 +17,9 @@
     <SolidColorBrush x:Key="BrushAccentTexto" Color="#3D5BE0" />
     <SolidColorBrush x:Key="BrushAccentSoft" Color="#E6EBFF" />
     <SolidColorBrush x:Key="BrushAccentForeground" Color="#FFFFFF" />
+
+    <!-- Branco puro (texto sobre cor sólida, ex.: BotaoPerigo) -->
+    <SolidColorBrush x:Key="BrushBranco" Color="#FFFFFF" />
     <SolidColorBrush x:Key="BrushEntrada" Color="#15803D" />
     <SolidColorBrush x:Key="BrushSaida" Color="#D13438" />
     <SolidColorBrush x:Key="BrushAviso" Color="#B45309" />
