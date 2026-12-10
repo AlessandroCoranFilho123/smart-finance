@@ -2,10 +2,24 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
 
-    <!-- ===== Tipografia base ===== -->
-    <sys:Double x:Key="FonteNormal">13</sys:Double>
+    <!-- ===== Tipografia base (D-21) ===== -->
+    <sys:String x:Key="FontePrincipal">Segoe UI Variable Display, Segoe UI</sys:String>
+    <sys:Double x:Key="FonteLegenda">11</sys:Double>
     <sys:Double x:Key="FontePequena">12</sys:Double>
+    <sys:Double x:Key="FonteNormal">13</sys:Double>
+    <sys:Double x:Key="FonteMedia">14</sys:Double>
+    <sys:Double x:Key="FonteSecao">15</sys:Double>
+    <sys:Double x:Key="FonteDestaque">16</sys:Double>
+    <sys:Double x:Key="FonteTituloJanela">17</sys:Double>
+    <sys:Double x:Key="FonteGrande">18</sys:Double>
     <sys:Double x:Key="FonteTitulo">20</sys:Double>
+    <sys:Double x:Key="FonteHero">34</sys:Double>
+
+    <!-- ===== Raios de canto (D-21) — fonte única: 8 cartão / 6 controle e item / 3 mínimo ===== -->
+    <CornerRadius x:Key="RaioCard">8</CornerRadius>
+    <CornerRadius x:Key="RaioControle">6</CornerRadius>
+    <CornerRadius x:Key="RaioItem">6</CornerRadius>
+    <CornerRadius x:Key="RaioMinimo">3</CornerRadius>
 
     <Style TargetType="TextBlock">
         <Setter Property="Foreground" Value="{DynamicResource BrushTextPrimary}" />
