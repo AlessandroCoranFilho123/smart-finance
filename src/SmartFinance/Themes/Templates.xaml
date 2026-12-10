@@ -11,20 +11,20 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
-            <Border Grid.Column="0" Width="38" Height="38" CornerRadius="10"
+            <Border Grid.Column="0" Width="38" Height="38" CornerRadius="{StaticResource RaioControle}"
                     Background="{DynamicResource BrushAccentSoft}" Padding="7">
                 <Image Source="{Binding Icone}" Stretch="Uniform" />
             </Border>
 
             <StackPanel Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center">
-                <TextBlock Text="{Binding Titulo}" FontSize="13" FontWeight="SemiBold"
+                <TextBlock Text="{Binding Titulo}" FontSize="{StaticResource FonteNormal}" FontWeight="SemiBold"
                            TextTrimming="CharacterEllipsis" />
                 <TextBlock Text="{Binding Subtitulo}" Style="{StaticResource TextoSecundario}"
                            TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
             </StackPanel>
 
             <TextBlock Grid.Column="2" Text="{Binding Valor}" VerticalAlignment="Center"
-                       Foreground="{Binding CorValor}" FontSize="13" FontWeight="Bold" />
+                       Foreground="{Binding CorValor}" FontSize="{StaticResource FonteNormal}" FontWeight="Bold" />
         </Grid>
     </DataTemplate>
 
@@ -42,9 +42,9 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <TextBlock Text="{Binding Nome}" FontSize="13" FontWeight="SemiBold"
+                <TextBlock Text="{Binding Nome}" FontSize="{StaticResource FonteNormal}" FontWeight="SemiBold"
                            TextTrimming="CharacterEllipsis" />
-                <TextBlock Grid.Column="1" Text="{Binding Percentual}" FontSize="12"
+                <TextBlock Grid.Column="1" Text="{Binding Percentual}" FontSize="{StaticResource FontePequena}"
                            Foreground="{Binding CorProgresso}" FontWeight="Bold" />
             </Grid>
 
@@ -65,22 +65,22 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
-            <Border Grid.Column="0" Width="38" Height="38" CornerRadius="10"
+            <Border Grid.Column="0" Width="38" Height="38" CornerRadius="{StaticResource RaioControle}"
                     Background="{DynamicResource BrushAccentSoft}" Padding="7">
-                <Image Source="/Assets/icons/credito.png" Stretch="Uniform" />
+                <Image Source="{Binding Icone}" Stretch="Uniform" />
             </Border>
 
             <StackPanel Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center">
-                <TextBlock Text="{Binding Nome}" FontSize="13" FontWeight="SemiBold"
+                <TextBlock Text="{Binding Nome}" FontSize="{StaticResource FonteNormal}" FontWeight="SemiBold"
                            TextTrimming="CharacterEllipsis" />
                 <TextBlock Text="{Binding Detalhe}" Style="{StaticResource TextoSecundario}"
                            TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
             </StackPanel>
 
             <StackPanel Grid.Column="2" VerticalAlignment="Center">
-                <TextBlock Text="{Binding ValorParcela}" FontSize="13" FontWeight="Bold"
+                <TextBlock Text="{Binding ValorParcela}" FontSize="{StaticResource FonteNormal}" FontWeight="Bold"
                            Foreground="{Binding CorAviso}" HorizontalAlignment="Right" />
-                <TextBlock Text="{Binding Aviso}" FontSize="11"
+                <TextBlock Text="{Binding Aviso}" FontSize="{StaticResource FonteLegenda}"
                            Foreground="{Binding CorAviso}" HorizontalAlignment="Right"
                            Visibility="{Binding AvisoVisivel}" Margin="0,2,0,0" />
             </StackPanel>
@@ -96,19 +96,19 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
-            <Border Grid.Column="0" Width="38" Height="38" CornerRadius="10"
+            <Border Grid.Column="0" Width="38" Height="38" CornerRadius="{StaticResource RaioControle}"
                     Background="{DynamicResource BrushAccentSoft}" Padding="7">
-                <Image Source="/Assets/icons/emprestimo.png" Stretch="Uniform" />
+                <Image Source="{Binding Icone}" Stretch="Uniform" />
             </Border>
 
             <StackPanel Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center">
-                <TextBlock Text="{Binding Nome}" FontSize="13" FontWeight="SemiBold"
+                <TextBlock Text="{Binding Nome}" FontSize="{StaticResource FonteNormal}" FontWeight="SemiBold"
                            TextTrimming="CharacterEllipsis" />
                 <TextBlock Text="{Binding DataTexto}" Style="{StaticResource TextoSecundario}" Margin="0,2,0,0" />
             </StackPanel>
 
             <TextBlock Grid.Column="2" Text="{Binding Valor}" VerticalAlignment="Center"
-                       FontSize="13" FontWeight="Bold" />
+                       FontSize="{StaticResource FonteNormal}" FontWeight="Bold" />
         </Grid>
     </DataTemplate>
 
@@ -121,21 +121,21 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
-            <Border Grid.Column="0" Width="38" Height="38" CornerRadius="10"
+            <Border Grid.Column="0" Width="38" Height="38" CornerRadius="{StaticResource RaioControle}"
                     Background="{DynamicResource BrushAccentSoft}" Padding="7">
-                <Image Source="/Assets/icons/categoria/saida.png" Stretch="Uniform" />
+                <Image Source="{Binding Icone}" Stretch="Uniform" />
             </Border>
 
             <StackPanel Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center">
-                <TextBlock Text="{Binding Nome}" FontSize="13" FontWeight="SemiBold"
+                <TextBlock Text="{Binding Nome}" FontSize="{StaticResource FonteNormal}" FontWeight="SemiBold"
                            TextTrimming="CharacterEllipsis" />
                 <TextBlock Text="{Binding Detalhe}" Style="{StaticResource TextoSecundario}"
                            TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
             </StackPanel>
 
             <StackPanel Grid.Column="2" VerticalAlignment="Center">
-                <TextBlock Text="{Binding Valor}" FontSize="13" FontWeight="Bold" HorizontalAlignment="Right" />
-                <TextBlock Text="{Binding Aviso}" FontSize="11"
+                <TextBlock Text="{Binding Valor}" FontSize="{StaticResource FonteNormal}" FontWeight="Bold" HorizontalAlignment="Right" />
+                <TextBlock Text="{Binding Aviso}" FontSize="{StaticResource FonteLegenda}"
                            Foreground="{Binding CorAviso}" HorizontalAlignment="Right"
                            Visibility="{Binding AvisoVisivel}" Margin="0,2,0,0" />
             </StackPanel>
@@ -150,11 +150,11 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <StackPanel>
-                <TextBlock Text="{Binding Titulo}" FontSize="12" FontWeight="SemiBold"
+                <TextBlock Text="{Binding Titulo}" FontSize="{StaticResource FontePequena}" FontWeight="SemiBold"
                            TextTrimming="CharacterEllipsis" />
-                <TextBlock Text="{Binding Aviso}" FontSize="11" Foreground="{Binding Cor}" />
+                <TextBlock Text="{Binding Aviso}" FontSize="{StaticResource FonteLegenda}" Foreground="{Binding Cor}" />
             </StackPanel>
-            <TextBlock Grid.Column="1" Text="{Binding Valor}" FontSize="12" FontWeight="SemiBold"
+            <TextBlock Grid.Column="1" Text="{Binding Valor}" FontSize="{StaticResource FontePequena}" FontWeight="SemiBold"
                        Foreground="{Binding Cor}" VerticalAlignment="Center" Margin="10,0,0,0" />
         </Grid>
     </DataTemplate>
