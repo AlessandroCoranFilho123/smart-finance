@@ -103,10 +103,13 @@ A cada dia de uso o aplicativo gera um snapshot do banco em `%APPDATA%\SmartFina
 
 ## Capturas de tela
 
+Modo escuro (paleta grafite — ver `docs/auditoria/DECISOES_PRODUTO.md`, D-21):
+
 <p align="center">
-  <img src="docs/auditoria/imagens/01-dashboard-claro.png" width="820" alt="Dashboard">
-  <img src="docs/auditoria/imagens/02-transacoes-claro.png" width="820" alt="Transações">
-  <img src="docs/auditoria/imagens/10-calendario-escuro.png" width="420" alt="Calendário">
-  <img src="docs/auditoria/imagens/12-dialogo-editar-transacao-escuro.png" width="420" alt="Edição de transação">
-  <img src="docs/auditoria/imagens/04-cartao-claro.png" width="820" alt="Cartão">
+  <img src="docs/auditoria/imagens/01-dashboard-escuro.png" width="820" alt="Início">
+  <img src="docs/auditoria/imagens/02-transacoes-escuro.png" width="820" alt="Transações">
+</p>
+<p align="center">
+  <img src="docs/auditoria/imagens/06-dialogo-nova-transacao-escuro.png" width="420" alt="Nova transação">
+  <img src="docs/auditoria/imagens/08-dialogo-nova-meta-escuro.png" width="420" alt="Nova meta">
 </p>
