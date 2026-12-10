@@ -15,6 +15,7 @@ public partial class MetaDialog : Window
     public MetaDialog()
     {
         InitializeComponent();
+        Icone.Source = Icones.CarregarDeDialogo("meta.png");
         JanelaNativa.AoFonteInicializada(this);
     }
 

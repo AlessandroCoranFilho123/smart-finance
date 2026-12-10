@@ -15,6 +15,7 @@ public partial class CartaoDialog : Window
     public CartaoDialog()
     {
         InitializeComponent();
+        Icone.Source = Icones.CarregarDeDialogo("credito.png");
         JanelaNativa.AoFonteInicializada(this);
     }
 

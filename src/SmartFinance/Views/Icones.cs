@@ -104,6 +104,17 @@ public static class Icones
             : Color.FromRgb(0x3D, 0x5B, 0xE0);
     }
 
+    /// <summary>Ícone de diálogo: branco no escuro (como os da barra lateral —
+    /// os PNGs roxos destoavam da paleta grafite); no claro devolve a arte
+    /// original (o tema claro não muda). Diálogos são recriados a cada abertura,
+    /// então a escolha é feita na construção.</summary>
+    public static ImageSource CarregarDeDialogo(string caminhoRelativo)
+    {
+        return TemaManager.TemaEscuroAtivo
+            ? CarregarTintido(caminhoRelativo, Colors.White)
+            : Carregar(caminhoRelativo);
+    }
+
     public static Brush BrushDeRecurso(string chave) =>
         (Brush)Application.Current.TryFindResource(chave)!;
 }

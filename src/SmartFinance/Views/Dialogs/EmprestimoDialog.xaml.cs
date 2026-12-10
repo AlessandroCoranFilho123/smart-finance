@@ -15,6 +15,7 @@ public partial class EmprestimoDialog : Window
     public EmprestimoDialog()
     {
         InitializeComponent();
+        Icone.Source = Icones.CarregarDeDialogo("emprestimo.png");
         JanelaNativa.AoFonteInicializada(this);
         CampoData.DataSelecionada = DateTime.Today;
     }

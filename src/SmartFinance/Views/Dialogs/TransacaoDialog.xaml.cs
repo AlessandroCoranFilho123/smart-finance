@@ -26,6 +26,7 @@ public partial class TransacaoDialog : Window
     public TransacaoDialog()
     {
         InitializeComponent();
+        Icone.Source = Icones.CarregarDeDialogo("transacao.png");
         JanelaNativa.AoFonteInicializada(this);
     }
 
