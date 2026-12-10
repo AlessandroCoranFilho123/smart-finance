@@ -15,36 +15,36 @@
 
                     <StackPanel>
                         <TextBlock Text="Saldo disponível" Style="{StaticResource TextoSecundario}" />
-                        <TextBlock x:Name="TxtSaldo" Text="R$ 0,00" FontSize="34" FontWeight="Bold"
+                        <TextBlock x:Name="TxtSaldo" Text="R$ 0,00" FontSize="{StaticResource FonteHero}" FontWeight="Bold"
                                    Margin="0,6,0,0" />
 
                         <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
                             <StackPanel>
                                 <TextBlock Text="Receitas do mês" Style="{StaticResource TextoSecundario}" />
-                                <TextBlock x:Name="TxtReceitas" Text="R$ 0,00" FontSize="14" FontWeight="SemiBold"
+                                <TextBlock x:Name="TxtReceitas" Text="R$ 0,00" FontSize="{StaticResource FonteMedia}" FontWeight="SemiBold"
                                            Foreground="{DynamicResource BrushEntrada}" Margin="0,3,0,0" />
                             </StackPanel>
                             <StackPanel Margin="36,0,0,0">
                                 <TextBlock Text="Despesas do mês" Style="{StaticResource TextoSecundario}" />
-                                <TextBlock x:Name="TxtDespesas" Text="R$ 0,00" FontSize="14" FontWeight="SemiBold"
+                                <TextBlock x:Name="TxtDespesas" Text="R$ 0,00" FontSize="{StaticResource FonteMedia}" FontWeight="SemiBold"
                                            Foreground="{DynamicResource BrushSaida}" Margin="0,3,0,0" />
                             </StackPanel>
                         </StackPanel>
                     </StackPanel>
 
                     <StackPanel Grid.Column="1" VerticalAlignment="Top">
-                        <Border x:Name="CardSaldos" Background="{DynamicResource BrushAccentSoft}" CornerRadius="10" Padding="14,10">
+                        <Border x:Name="CardSaldos" Background="{DynamicResource BrushAccentSoft}" CornerRadius="{StaticResource RaioControle}" Padding="14,10">
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal">
                                     <Ellipse Width="8" Height="8" Fill="{DynamicResource BrushAccent}" VerticalAlignment="Center" />
-                                    <TextBlock Text="Banco" FontSize="12" Margin="8,0,0,0" VerticalAlignment="Center" />
-                                    <TextBlock x:Name="TxtSaldoBanco" Text="R$ 0,00" FontSize="12" FontWeight="SemiBold"
+                                    <TextBlock Text="Banco" FontSize="{StaticResource FontePequena}" Margin="8,0,0,0" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="TxtSaldoBanco" Text="R$ 0,00" FontSize="{StaticResource FontePequena}" FontWeight="SemiBold"
                                                Margin="10,0,0,0" VerticalAlignment="Center" />
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
                                     <Ellipse Width="8" Height="8" Fill="{DynamicResource BrushEntrada}" VerticalAlignment="Center" />
-                                    <TextBlock Text="Dinheiro físico" FontSize="12" Margin="8,0,0,0" VerticalAlignment="Center" />
-                                    <TextBlock x:Name="TxtSaldoDinheiro" Text="R$ 0,00" FontSize="12" FontWeight="SemiBold"
+                                    <TextBlock Text="Dinheiro físico" FontSize="{StaticResource FontePequena}" Margin="8,0,0,0" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="TxtSaldoDinheiro" Text="R$ 0,00" FontSize="{StaticResource FontePequena}" FontWeight="SemiBold"
                                                Margin="10,0,0,0" VerticalAlignment="Center" />
                                 </StackPanel>
                             </StackPanel>

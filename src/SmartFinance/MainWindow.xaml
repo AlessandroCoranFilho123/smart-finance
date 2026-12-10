@@ -7,7 +7,7 @@
         WindowStartupLocation="CenterScreen"
         Icon="Assets/logo.ico"
         Background="{DynamicResource BrushBg}"
-        FontFamily="Segoe UI Variable Display, Segoe UI">
+        FontFamily="{StaticResource FontePrincipal}">
 
     <Grid>
         <Grid.ColumnDefinitions>
@@ -30,7 +30,7 @@
                 <StackPanel Grid.Row="0" Margin="18,22,18,12">
                     <!-- D-18: ícone e título centralizados no card da barra lateral -->
                     <Image Source="Assets/icons/logo.png" Height="52" HorizontalAlignment="Center" />
-                    <TextBlock Text="Smart Finance" FontSize="17" FontWeight="Bold" Margin="0,12,0,0"
+                    <TextBlock Text="Smart Finance" FontSize="{StaticResource FonteTituloJanela}" FontWeight="Bold" Margin="0,12,0,0"
                                HorizontalAlignment="Center" />
                     <TextBlock Text="Finanças pessoais" Style="{StaticResource TextoSecundario}" Margin="0,2,0,0"
                                HorizontalAlignment="Center" />

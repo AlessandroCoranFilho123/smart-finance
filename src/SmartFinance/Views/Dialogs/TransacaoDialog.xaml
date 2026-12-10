@@ -8,7 +8,7 @@
         ResizeMode="CanResize"
         WindowStartupLocation="CenterOwner"
         Background="{DynamicResource BrushBg}"
-        FontFamily="Segoe UI Variable Display, Segoe UI">
+        FontFamily="{StaticResource FontePrincipal}">
 
     <StackPanel Margin="24">
 
@@ -17,7 +17,7 @@
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <Border Width="40" Height="40" CornerRadius="10"
+            <Border Width="40" Height="40" CornerRadius="{StaticResource RaioControle}"
                     Background="{DynamicResource BrushAccentSoft}" Padding="8">
                 <Image Source="/Assets/icons/transacao.png" Stretch="Uniform" />
             </Border>

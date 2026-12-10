@@ -33,7 +33,7 @@
                     </Grid.RowDefinitions>
 
                     <TextBlock Text="Emprestei pra alguém" Style="{StaticResource TituloSecao}" />
-                    <TextBlock Grid.Row="1" x:Name="TxtEmprestei" Text="R$ 0,00" FontSize="18" FontWeight="Bold"
+                    <TextBlock Grid.Row="1" x:Name="TxtEmprestei" Text="R$ 0,00" FontSize="{StaticResource FonteGrande}" FontWeight="Bold"
                                Foreground="{DynamicResource BrushAccentTexto}" Margin="0,4,0,6" />
                     <ListBox Grid.Row="2" x:Name="ListaEmprestei" MouseDoubleClick="EditarSelecionado" KeyDown="AoTeclarLista" MinHeight="180" />
                 </Grid>
@@ -48,7 +48,7 @@
                     </Grid.RowDefinitions>
 
                     <TextBlock Text="Pedi emprestado" Style="{StaticResource TituloSecao}" />
-                    <TextBlock Grid.Row="1" x:Name="TxtPedi" Text="R$ 0,00" FontSize="18" FontWeight="Bold"
+                    <TextBlock Grid.Row="1" x:Name="TxtPedi" Text="R$ 0,00" FontSize="{StaticResource FonteGrande}" FontWeight="Bold"
                                Foreground="{DynamicResource BrushAviso}" Margin="0,4,0,6" />
                     <ListBox Grid.Row="2" x:Name="ListaPedi" MouseDoubleClick="EditarSelecionado" KeyDown="AoTeclarLista" MinHeight="180" />
                 </Grid>
