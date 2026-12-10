@@ -3,7 +3,7 @@
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
 
     <!-- ===== Tipografia base (D-21) ===== -->
-    <sys:String x:Key="FontePrincipal">Segoe UI Variable Display, Segoe UI</sys:String>
+    <FontFamily x:Key="FontePrincipal">Segoe UI Variable Display, Segoe UI</FontFamily>
     <sys:Double x:Key="FonteLegenda">11</sys:Double>
     <sys:Double x:Key="FontePequena">12</sys:Double>
     <sys:Double x:Key="FonteNormal">13</sys:Double>

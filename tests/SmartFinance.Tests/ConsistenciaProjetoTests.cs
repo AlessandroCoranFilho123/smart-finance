@@ -23,6 +23,10 @@ namespace SmartFinance.Tests;
 ///    WPF rasterizar o subtree inteiro e desligar o ClearType — o texto fica
 ///    com aspecto borrado, sobretudo no tema escuro. Nenhum .xaml do app pode
 ///    ter Effect (a separação de cartões é fundo + borda).
+/// 4. Literais de design (D-21): raios de canto e tamanhos de fonte vivem em
+///    tokens (Raio*, Fonte*). Um número solto no XAML diverge do desenho
+///    sem ninguém perceber — por isso CornerRadius="N"/FontSize="N" e
+///    FontFamily fora de FontePrincipal são reprovados aqui.
 /// </summary>
 public class ConsistenciaProjetoTests
 {
@@ -130,5 +134,42 @@ public class ConsistenciaProjetoTests
         var versaoIss = Regex.Match(iss, "#define VersaoApp \"([^\"]+)\"").Groups[1].Value;
 
         Assert.Equal(versao, versaoIss);
+    }
+
+    [Fact]
+    public void XamlSemLiteraisDeDesign()
+    {
+        // D-21: raios e tamanhos de fonte vivem em tokens (Raio*, Fonte*).
+        // Um literal aqui indica token esquecido - o valor divergiria do desenho.
+        var raiz = EncontrarRaiz();
+        var ofensores = new List<string>();
+        foreach (var arquivo in Directory.EnumerateFiles(Path.Combine(raiz, "src"), "*.xaml", SearchOption.AllDirectories))
+        {
+            if (arquivo.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}")
+                || arquivo.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}"))
+            {
+                continue;
+            }
+
+            var conteudo = File.ReadAllText(arquivo);
+            var rel = Path.GetRelativePath(raiz, arquivo);
+            if (Regex.IsMatch(conteudo, "CornerRadius=\"[0-9]"))
+            {
+                ofensores.Add(rel + " (CornerRadius literal)");
+            }
+
+            if (Regex.IsMatch(conteudo, "FontSize=\"[0-9]"))
+            {
+                ofensores.Add(rel + " (FontSize literal)");
+            }
+
+            if (Regex.IsMatch(conteudo, "FontFamily=\"(?!\\{StaticResource FontePrincipal\\}\")"))
+            {
+                ofensores.Add(rel + " (FontFamily fora do token FontePrincipal)");
+            }
+        }
+
+        Assert.True(ofensores.Count == 0,
+            "Literais de design em XAML (use os tokens Raio*/Fonte*): " + string.Join(", ", ofensores));
     }
 }
